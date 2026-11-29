@@ -4,12 +4,19 @@
 \section{Wyznaczanie początku echa algorytmem AIC}
 
 Defektoskop cyfrowy zapisywał każdy przebieg do pliku tekstowego jako 8-bitowe próbki
-(kody 0--255) bez osi czasu. Kod przelicza się na napięcie $u = \mathrm{kod}/255 - 0{,}5$~V,
-a~czas $n$-tej próbki to $t_n = n/f_s$, czyli co 10~ns. Zależnie od zakresu plik ma
-4096--32768 próbek.
+(kody 0--255), bez osi czasu. Kod próbki przelicza się na napięcie
+\begin{equation}
+  u = \left(\frac{\mathrm{kod}}{255} - 0{,}5\right)~\mathrm{V},
+\end{equation}
+a~$n$-tej próbce odpowiada czas
+\begin{equation}
+  t_n = \frac{n}{f_s},
+\end{equation}
+czyli kolejne próbki są co 10~ns. Zależnie od zakresu plik ma 4096--32768 próbek.
 
-Początek echa wyznaczono kryterium informacyjnym Akaike (AIC) \cite{aic}. Okno $N$ próbek
-dzieli się w~punkcie $k$ na dwa odcinki i~dla każdego $k$ liczy
+Początek echa wyznaczono kryterium informacyjnym Akaike (AIC) \cite{aic}. Algorytm dzieli
+okno $N$ próbek $x_1,\dots,x_N$ w~punkcie $k$ na dwa odcinki: przed $k$ (szum) i~po $k$
+(echo). Dla każdego $k$ liczy
 \begin{equation}
   \mathrm{AIC}(k) = k\ln\left[\mathrm{var}(x_1,\dots,x_k)\right]
     + (N-k-1)\ln\left[\mathrm{var}(x_{k+1},\dots,x_N)\right].
@@ -54,14 +61,21 @@ problem opisano w~\cite{aic} dla okien z~kilkoma impulsami.
 
 AIC wskazuje początek echa prawie zawsze wcześniej niż człowiek (tab.~\ref{tab:aic}).
 Człowiek ustawia kursor na pierwszym wyraźnym wzroście sygnału, a~AIC na pierwszej próbce,
-w~której sygnał odróżnia się od szumu (rys.~\ref{fig:aic}). Dla zbiornika poziomego
-(zakresy do 160~$\mu$s) różnica wynosi 0,07--0,28~$\mu$s, średnio 0,19~$\mu$s, czyli ok.
-0,14~mm. Dla pionowego (zakres do 320~$\mu$s, ok. 0,3~$\mu$s na piksel ekranu) średnio
-0,77~$\mu$s. Największą różnicę, 2,55~$\mu$s (1,9~mm), dał słaby sygnał przy 40~mm.
+w~której sygnał odróżnia się od szumu (rys.~\ref{fig:aic}). Różnica
+$t_\mathrm{cz} - t_\mathrm{AIC}$ wynosi:
+\begin{itemize}
+  \item dla zbiornika poziomego (zakresy do 160~$\mu$s): 0,07--0,28~$\mu$s, średnio
+    0,19~$\mu$s, czyli ok. 0,14~mm wysokości;
+  \item dla zbiornika pionowego (zakres do 320~$\mu$s, ok. 0,3~$\mu$s na piksel ekranu):
+    średnio 0,77~$\mu$s. Największą różnicę, 2,55~$\mu$s (1,9~mm), dał słaby sygnał
+    przy $h_\mathrm{ref} = 40$~mm.
+\end{itemize}
 
-Wysokości liczone z~$t_\mathrm{AIC}$ są nadal większe od wysokości z~linijki (zbiornik
-poziomy: o~0,63--1,73~mm, pionowy: o~0,14--3,23~mm). Przesunięcie opisane
+Wysokości liczone z~$t_\mathrm{AIC}$ są nadal większe od wysokości z~linijki: w~zbiorniku
+poziomym o~0,63--1,73~mm, a~w~pionowym o~0,14--3,23~mm. Przesunięcie opisane
 w~rozdz.~\ref{sec:klasyczny} nie jest więc błędem odczytu, tylko stałym opóźnieniem
-w~torze pomiarowym. AIC wyznacza początek echa powtarzalnie i~bez udziału człowieka.
-Jego różnica względem odczytu ręcznego (w~większości punktów poniżej 0,5~mm wysokości) jest mała w~porównaniu
+w~torze pomiarowym.
+
+AIC wyznacza początek echa powtarzalnie i~bez udziału człowieka. W~większości punktów
+różni się od odczytu ręcznego o~mniej niż 0,5~mm wysokości, czyli niewiele w~porównaniu
 z~tym przesunięciem.

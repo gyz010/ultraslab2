@@ -386,12 +386,14 @@ dla $h_\mathrm{ref}$. Wszystkie obliczenia i~wykresy wykonano w~arkuszu kalkulac
   \label{tab:pion_V}
 \end{table}
 
-Odczyty cyfrowe są w~każdym punkcie większe od wysokości z~linijki, o~0,94--3,36~mm
-(średnio 2,32~mm). Odczyty analogowe leżą po obu stronach linijki, w~granicach od
-$-2{,}36$ do $+4{,}07$~mm. Błąd metody
-defektoskopu cyfrowego wynosi 0,01--0,04~mm, więc jego słupki na rys.~\ref{fig:pion_h} są
-mniejsze od znaczników. Dla analogowego błąd metody rośnie wraz z~zakresem od 0,30 do
-3,03~mm.
+Różnicę wysokości zmierzonej i~odczytanej z~linijki pokazano na rys.~\ref{fig:pion_h}:
+\begin{itemize}
+  \item \textbf{defektoskop cyfrowy} -- każdy odczyt jest większy od wysokości z~linijki,
+    o~0,94--3,36~mm, średnio o~2,32~mm. Błąd metody wynosi tylko 0,01--0,04~mm, więc jego
+    słupki na wykresie są mniejsze od znaczników;
+  \item \textbf{defektoskop analogowy} -- odczyty leżą po obu stronach linijki, od
+    $-2{,}36$ do $+4{,}07$~mm. Błąd metody rośnie wraz z~zakresem, od 0,30 do 3,03~mm.
+\end{itemize}
 
 \begin{figure}[H]
   \centering
@@ -419,11 +421,16 @@ mniejsze od znaczników. Dla analogowego błąd metody rośnie wraz z~zakresem o
   \label{tab:poz_V}
 \end{table}
 
-Również tu odczyty cyfrowe są zawsze większe od wysokości z~linijki, o~0,68--1,88~mm
-(średnio 1,24~mm). Odczyty analogowe różnią się od linijki o~$-0{,}34$ do $+0{,}66$~mm
-(średnio $+0{,}16$~mm). Ze względu na
-małą objętość przy niskim poziomie to samo przesunięcie wysokości daje tu duży błąd
-objętości: dla 15~mm odczyt cyfrowy zawyżony o~1,11~mm daje $\delta V = 10{,}8\%$.
+Różnicę wysokości zmierzonej i~odczytanej z~linijki pokazano na rys.~\ref{fig:poz_h}:
+\begin{itemize}
+  \item \textbf{defektoskop cyfrowy} -- również tu każdy odczyt jest większy od wysokości
+    z~linijki, o~0,68--1,88~mm, średnio o~1,24~mm;
+  \item \textbf{defektoskop analogowy} -- odczyty różnią się od linijki o~$-0{,}34$ do
+    $+0{,}66$~mm, średnio o~$+0{,}16$~mm.
+\end{itemize}
+Przy niskim poziomie wody objętość w~zbiorniku poziomym jest mała, więc to samo
+przesunięcie wysokości daje tu duży błąd objętości. Na przykład dla $h_\mathrm{ref} = 15$~mm
+odczyt cyfrowy zawyżony o~1,11~mm daje $\delta V = 10{,}8\%$.
 
 \begin{figure}[H]
   \centering
@@ -463,33 +470,54 @@ i~słabych są praktycznie równe.
   \label{tab:podsumowanie}
 \end{table}
 
-Błąd klasyczny zawiera wszystkie źródła błędu, także ludzkie (tab.~\ref{tab:podsumowanie}).
-Dla defektoskopu cyfrowego ma zawsze ten sam znak, więc jest to błąd systematyczny.
-Zgodnie ze wzorem (\ref{eq:czas}) zmierzony czas zawiera m.in. przejście przez dno.
-Dla 2~mm pleksi ($c \approx 2730$~m/s \cite{predkosci}) to $2t_d \approx 1{,}5$~$\mu$s, co
-w~przeliczeniu wzorem (\ref{eq:echo}) daje ok. 1,1~mm wody. Odpowiada to średniemu
-przesunięciu w~zbiorniku poziomym (1,24~mm). W~pionowym przesunięcie jest o~ok. 1~mm
-większe (2,32~mm). Tej różnicy nie da się rozstrzygnąć z~tych danych, może wynikać np.
-z~ustawienia zera linijki.
+Błąd klasyczny obejmuje wszystkie źródła błędu, także ludzkie. Zestawiono go
+w~tabeli~\ref{tab:podsumowanie}.
 
-W~odczytach analogowych jednego przesunięcia dla całej serii nie widać, błąd zależy od
-zakresu. Na zakresie 1~m (tylko zbiornik pionowy) wszystkie trzy odczyty są nieco za krótkie:
-o~0,01--0,08~dz., czyli 0,6--3,2~$\mu$s (do $-2{,}36$~mm). Mieści się to w~błędzie metody
-na tym zakresie (ok. $\pm3$~mm). W~zbiorniku pionowym trzy pierwsze punkty, na zakresach
-0,1 i~0,25~m, są natomiast zawyżone o~0,4--0,5~dz. (20~mm: $+1{,}17$~mm, 40~mm:
-$+4{,}07$~mm, 60~mm: $+2{,}78$~mm), kilkakrotnie ponad błąd metody. Może to wynikać
-z~przesunięcia zera skali, które według instrukcji trzeba sprawdzać po każdej zmianie
-zakresu, albo ze stałego poziomu detekcji przy słabszym echu (rozdz.~\ref{sec:detekcja}).
+W~odczytach cyfrowych odchyłka ma zawsze ten sam znak, więc jest to błąd systematyczny.
+Jednym z~jego źródeł jest przejście fali przez dno, które zgodnie ze wzorem (\ref{eq:czas})
+wchodzi do zmierzonego czasu. Dla dna z~pleksi o~grubości $d = 2$~mm i~prędkości dźwięku
+$c_p \approx 2730$~m/s \cite{predkosci} czas przejścia tam i~z~powrotem wynosi
+\begin{equation}
+  2t_d = \frac{2d}{c_p} \approx 1{,}5~\mu\mathrm{s}.
+\end{equation}
+Po przeliczeniu wzorem (\ref{eq:echo}) z~prędkością dźwięku w~wodzie odpowiada to
+dodatkowej wysokości
+\begin{equation}
+  \frac{c\cdot 2t_d}{2} \approx 1{,}1~\mathrm{mm}.
+\end{equation}
+Zgadza się to ze średnim przesunięciem w~zbiorniku poziomym (1,24~mm). W~pionowym
+przesunięcie jest większe o~ok. 1~mm (średnio 2,32~mm). Przyczyny tej różnicy nie da się
+ustalić z~tych danych; może nią być np. ustawienie zera linijki.
+
+W~odczytach analogowych nie ma jednego przesunięcia dla całej serii, błąd zależy od
+zakresu:
+\begin{itemize}
+  \item na zakresie 1~m (tylko zbiornik pionowy) wszystkie trzy odczyty są nieco za
+    krótkie, o~0,01--0,08~dz., czyli 0,6--3,2~$\mu$s. Daje to odchyłkę do $-2{,}36$~mm,
+    która mieści się w~błędzie metody na tym zakresie (ok. $\pm3$~mm);
+  \item na zakresach 0,1 i~0,25~m trzy pierwsze punkty w~zbiorniku pionowym są zawyżone
+    o~0,4--0,5~dz.: o~$+1{,}17$~mm dla 20~mm, o~$+4{,}07$~mm dla 40~mm i~o~$+2{,}78$~mm
+    dla 60~mm. To kilkakrotnie więcej niż błąd metody.
+\end{itemize}
+Zawyżenie może wynikać z~przesunięcia zera skali, które według instrukcji trzeba sprawdzać
+po każdej zmianie zakresu, albo ze stałego poziomu detekcji przy słabszym echu
+(rozdz.~\ref{sec:detekcja}).
 
 \subsection{Błąd metody i porównanie z normą}
 
-Błąd metody pokazuje, jaką dokładność daje sam sposób pomiaru, bez błędów
-odczytu i~stałych opóźnień (rys.~\ref{fig:dv}). Dla defektoskopu analogowego dominuje
-składnik czasowy z~(\ref{eq:dh}): $\frac{c}{2}\Delta t$ wynosi od 0,30 do 3,0~mm, a~składnik
-temperaturowy najwyżej 0,034~mm. Daje to $\delta V_m$ od 1,08 do 3,31\%. Dla defektoskopu
-cyfrowego składnik czasowy wynosi tylko 0,0075~mm, więc przy dużych wysokościach przeważa
-składnik temperaturowy (do 0,036~mm). $\Delta T = 0{,}1\,^\circ$C zmienia prędkość dźwięku
-o~ok. 0,02\%. Błąd metody cyfrowej to $\delta V_m = 0{,}021$--$0{,}094\%$.
+Błąd metody pokazuje, jaką dokładność daje sam sposób pomiaru, bez błędów odczytu
+i~stałych opóźnień (rys.~\ref{fig:dv}). Zgodnie ze wzorem (\ref{eq:dh}) składa się z~dwóch
+części: składnika czasowego $\frac{c}{2}\Delta t$ i~składnika temperaturowego
+$\frac{t}{2}\left|\frac{\mathrm{d}c}{\mathrm{d}T}\right|\Delta T$.
+\begin{itemize}
+  \item \textbf{Defektoskop analogowy} -- dominuje składnik czasowy, od 0,30 do 3,0~mm.
+    Składnik temperaturowy wynosi najwyżej 0,034~mm. Błąd metody objętości to
+    $\delta V_m = 1{,}08$--$3{,}31\%$.
+  \item \textbf{Defektoskop cyfrowy} -- składnik czasowy wynosi tylko 0,0075~mm, więc przy
+    dużych wysokościach przeważa składnik temperaturowy (do 0,036~mm). Niepewność
+    $\Delta T = 0{,}1\,^\circ$C zmienia prędkość dźwięku o~ok. 0,02\%. Błąd metody
+    objętości to $\delta V_m = 0{,}021$--$0{,}094\%$.
+\end{itemize}
 
 Dla zbiorników pomiarowych w~kształcie cylindrów leżących dopuszczalny względny błąd
 wskazań objętości paliwa wynosi $\pm1\%$ \cite{klasyfikacja}. Metoda cyfrowa spełnia to
@@ -517,21 +545,23 @@ wyznaczenia i~odjęcia tego opóźnienia.
 
 \begin{itemize}
   \item Metoda echa od strony cieczy pozwoliła wyznaczyć poziom wody w~obu zbiornikach.
-    Wysokość liczy się z~czasu przejścia, $h = ct/2$, z~prędkością dźwięku wyznaczoną
-    wzorem Marczaka dla zmierzonej temperatury.
-  \item Objętość w~zbiorniku pionowym wynosi $V = \pi r^2 h$, a~w~poziomym
-    $V = \frac{1}{2}L_z r^2(\alpha - \sin\alpha)$, gdzie $\alpha = 2\arccos\frac{r-h}{r}$.
-    Ten drugi wzór obowiązuje w~całym zakresie wysokości.
-  \item Błąd metody defektoskopu cyfrowego wynosi 0,01--0,04~mm ($\delta V_m \le 0{,}094\%$),
-    czyli ponad dziesięć razy mniej niż dopuszcza norma ($\pm1\%$). Wyniki cyfrowe są
-    jednak systematycznie zawyżone o~1--3~mm (średnio 1,24 i~2,32~mm). Przy niskim
-    poziomie daje to błąd objętości do 17\%, więc opóźnienie (m.in. przejście przez dno)
-    trzeba skorygować.
-  \item Błąd metody defektoskopu analogowego (0,30--3,03~mm, $\delta V_m$ = 1,1--3,3\%)
-    przekracza normę w~każdym punkcie. Wynika z~dokładności odczytu z~ekranu (1/100 zakresu),
-    więc należy używać najmniejszego zakresu, na którym widać echo. Odchyłki większe od
-    błędu metody (do 4,1~mm) wystąpiły w~zbiorniku pionowym na zakresach 0,1 i~0,25~m. Mogą
-    wynikać z~przesunięcia zera skali po zmianie zakresu.
+    Wysokość liczy się z~czasu przejścia wzorem (\ref{eq:echo}), a~prędkość dźwięku
+    wyznacza się wzorem Marczaka dla zmierzonej temperatury.
+  \item Objętość w~zbiorniku pionowym liczy się wzorem (\ref{eq:vpion}), a~w~poziomym
+    wzorem (\ref{eq:vpoz}). Ten drugi wzór obowiązuje w~całym zakresie wysokości.
+  \item Błąd metody defektoskopu cyfrowego wynosi 0,01--0,04~mm, a~błąd objętości najwyżej
+    0,094\%. To ponad dziesięć razy mniej niż dopuszcza norma ($\pm1\%$).
+  \item Wyniki cyfrowe są jednak systematycznie zawyżone o~1--3~mm: średnio o~1,24~mm
+    w~zbiorniku poziomym i~o~2,32~mm w~pionowym. Przy niskim poziomie daje to błąd
+    objętości do 17\%, więc opóźnienie w~torze pomiarowym (m.in. przejście przez dno)
+    trzeba wyznaczyć i~odjąć.
+  \item Błąd metody defektoskopu analogowego wynosi 0,30--3,03~mm, a~błąd objętości
+    1,1--3,3\%, więc przekracza normę w~każdym punkcie. Wynika z~dokładności odczytu
+    z~ekranu (1/100 zakresu), dlatego należy używać najmniejszego zakresu, na którym widać
+    echo.
+  \item Odchyłki analogowe większe od błędu metody (do 4,1~mm) wystąpiły w~zbiorniku
+    pionowym na zakresach 0,1 i~0,25~m. Mogą wynikać z~przesunięcia zera skali po zmianie
+    zakresu.
   \item Niepewność temperatury 0,1\,$^\circ$C zmienia prędkość dźwięku o~ok. 0,02\%. Ma to
     znaczenie tylko dla defektoskopu cyfrowego przy dużych wysokościach.
 \end{itemize}

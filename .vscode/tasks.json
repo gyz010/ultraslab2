@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "pdflatex (1. przebieg)",
+      "type": "process",
+      "command": "pdflatex",
+      "args": ["-interaction=nonstopmode", "-halt-on-error", "-synctex=1", "main.tex"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "silent" },
+      "problemMatcher": []
+    },
+    {
+      "label": "pdflatex (2. przebieg)",
+      "type": "process",
+      "command": "pdflatex",
+      "args": ["-interaction=nonstopmode", "-halt-on-error", "-synctex=1", "main.tex"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "silent" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Kompiluj main.pdf",
+      "dependsOn": ["pdflatex (1. przebieg)", "pdflatex (2. przebieg)"],
+      "dependsOrder": "sequence",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

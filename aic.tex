@@ -1,0 +1,67 @@
+% Część opcjonalna (ocena 5,5). Dołączana w main.tex linią \input{aic}.
+\global\aictrue
+
+\section{Wyznaczanie początku echa algorytmem AIC}
+
+Defektoskop cyfrowy zapisywał każdy przebieg do pliku tekstowego jako 8-bitowe próbki
+(kody 0--255) bez osi czasu. Kod przelicza się na napięcie $u = \mathrm{kod}/255 - 0{,}5$~V,
+a~czas $n$-tej próbki to $t_n = n/f_s$, czyli co 10~ns. Zależnie od zakresu plik ma
+4096--32768 próbek.
+
+Początek echa wyznaczono kryterium informacyjnym Akaike (AIC) \cite{aic}. Okno $N$ próbek
+dzieli się w~punkcie $k$ na dwa odcinki i~dla każdego $k$ liczy
+\begin{equation}
+  \mathrm{AIC}(k) = k\ln\left[\mathrm{var}(x_1,\dots,x_k)\right]
+    + (N-k-1)\ln\left[\mathrm{var}(x_{k+1},\dots,x_N)\right].
+\end{equation}
+Minimum AIC wypada w~próbce, w~której sygnał przestaje być szumem, czyli na początku echa.
+Program \texttt{aic.py} (Python, dołączony do sprawozdania) dla każdego zapisu:
+\begin{enumerate}
+  \item ustawia bramkę $\pm10$~$\mu$s wokół spodziewanego czasu echa $2h_\mathrm{ref}/c$
+    ($c = 1490$~m/s), tak jak bramkę w~defektoskopie,
+  \item szuka maksimum $|u|$ w~bramce i~liczy AIC w~oknie od 25~$\mu$s przed maksimum (nie
+    wcześniej niż początek bramki) do maksimum,
+  \item liczy AIC ponownie w~oknie $\pm4$~$\mu$s wokół pierwszego minimum. Minimum to
+    wynik $t_\mathrm{AIC}$ (dwa kroki jak w~\cite{aic}).
+\end{enumerate}
+Bramka była potrzebna dla zbiornika pionowego i~$h_\mathrm{ref} = 40$~mm. W~tym zapisie
+przy 28~$\mu$s jest echo silniejsze od właściwego (ok. 54~$\mu$s, amplituda ok. 0,02~V).
+Gdy okno obejmowało koniec tego zakłócenia, minimum AIC wypadało przy 32~$\mu$s. Ten sam
+problem opisano w~\cite{aic} dla okien z~kilkoma impulsami.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{\textwidth}\centering
+    \includegraphics[width=\linewidth]{tabele/wykres_aic_u.png}\caption{}
+  \end{subfigure}\\[1mm]
+  \begin{subfigure}{\textwidth}\centering
+    \includegraphics[width=\linewidth]{tabele/wykres_aic_aic.png}\caption{}
+  \end{subfigure}
+  \caption{Zbiornik poziomy, $h_\mathrm{ref} = 35$~mm: (a) początek echa, (b) wartości
+    AIC$(k)$ w~pierwszym oknie algorytmu. Zaznaczono początek echa wg AIC i~wg odczytu
+    człowieka.}
+  \label{fig:aic}
+\end{figure}
+
+\begin{table}[H]
+  \centering\small\setlength{\tabcolsep}{4pt}
+  \input{tabele/aic}
+  \caption{Początek echa odczytany przez człowieka ($t_\mathrm{cz}$) i~wyznaczony
+    algorytmem AIC ($t_\mathrm{AIC}$). $\Delta t = t_\mathrm{cz} - t_\mathrm{AIC}$,
+    $\Delta h = c\,\Delta t/2$ -- odpowiadająca różnica wysokości.}
+  \label{tab:aic}
+\end{table}
+
+AIC wskazuje początek echa prawie zawsze wcześniej niż człowiek (tab.~\ref{tab:aic}).
+Człowiek ustawia kursor na pierwszym wyraźnym wzroście sygnału, a~AIC na pierwszej próbce,
+w~której sygnał odróżnia się od szumu (rys.~\ref{fig:aic}). Dla zbiornika poziomego
+(zakresy do 160~$\mu$s) różnica wynosi 0,07--0,28~$\mu$s, średnio 0,19~$\mu$s, czyli ok.
+0,14~mm. Dla pionowego (zakres do 320~$\mu$s, ok. 0,3~$\mu$s na piksel ekranu) średnio
+0,77~$\mu$s. Największą różnicę, 2,55~$\mu$s (1,9~mm), dał słaby sygnał przy 40~mm.
+
+Wysokości liczone z~$t_\mathrm{AIC}$ są nadal większe od wysokości z~linijki (zbiornik
+poziomy: o~0,63--1,73~mm, pionowy: o~0,14--3,23~mm). Przesunięcie opisane
+w~rozdz.~\ref{sec:klasyczny} nie jest więc błędem odczytu, tylko stałym opóźnieniem
+w~torze pomiarowym. AIC wyznacza początek echa powtarzalnie i~bez udziału człowieka.
+Jego różnica względem odczytu ręcznego (w~większości punktów poniżej 0,5~mm wysokości) jest mała w~porównaniu
+z~tym przesunięciem.

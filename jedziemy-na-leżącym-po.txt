@@ -1,0 +1,59 @@
+jedziemy na leżącym po kolei po kreskach i zieramy co kreskę
+
+obie głowice są 4mhz
+
+mierzymy czas przejscia i na tej podstawie liczymy odleglosc ale do tego potrzebujemy temperature
+
+wzor marczaka i mozemy juz policzyc
+
+
+zapisujemy wyniki pomiar jako bitmapa .bmp
+
+wazniejszy jest plik txt
+
+wchodzimy w pliki studenckie.
+
+w pliku tekstowym sa wartosci bitów od 0 do 255, trzeba przeliczyc to na napiecie
+
+0  to jest -0.5V
+255 to jest 0.5V
+
+
+nie ma osi czasu, musimy zliczyc ilosc probek, patrzymy jaki jest zakres i na tej podstawie liczymy delta T i tworzymy oś czasową
+
+zrobimy tez za pomoca algorytmu akaike
+algorytm ma miec szanse wykryc poczatku sygnalu odbitego, obojetnie jaki jezyk. ma działać
+
+
+
+na analogu czytamy kiedy jest poczatek sygnalu odbitego
+
+teraz jest zakres 100mm z dupy
+
+ale trzeba przeliczyc zakres czasowy
+na ekran jest 40 mikro sekund, jedna podzialka to 4 mikro sekundy
+
+w drugim też mierzymy temperaturę oczywiście
+
+na pionowym startujemy na 2cm i jedziemy co 2 do jakoś 20.
+
+
+jak w analogu zmienimy zakres to sie moze przesunac to wtedy odejmujemy wartosci od poczatku.
+
+
+na poziomym kreski sa co 5 mm
+
+
+
+
+
+
+POTEM
+
+jak policzymy objetosci to porównujemy z normą
+
+warto o tym powiedziec w sprawku
+
+w raporcie ma byc pelne wyprowadzenie na objetosc i bledy
+
+

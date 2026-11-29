@@ -1,0 +1,364 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{polski}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[hidelinks]{hyperref}
+
+\captionsetup{labelsep=period}
+\captionsetup[figure]{name=Rys.}
+\captionsetup[table]{name=Tab.}
+
+% Photos of the USG screen for one case: metal, plastik, siatka, guma.
+\newcommand{\zdjecia}[1]{%
+  \begin{subfigure}{0.48\textwidth}\centering
+    \includegraphics[width=\linewidth]{img/pomiary/metal_#1}\caption{metal}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.48\textwidth}\centering
+    \includegraphics[width=\linewidth]{img/pomiary/plastik_#1}\caption{plastik}
+  \end{subfigure}\\[2mm]
+  \begin{subfigure}{0.48\textwidth}\centering
+    \includegraphics[width=\linewidth]{img/pomiary/siatka_#1}\caption{siatka}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.48\textwidth}\centering
+    \includegraphics[width=\linewidth]{img/pomiary/guma_#1}\caption{guma}
+  \end{subfigure}}
+
+% Photos, table and plot for one simulated case.
+\newcommand{\przypadek}[3]{%
+  \begin{figure}[H]
+    \centering
+    \zdjecia{#1}
+    \caption{Ultrasonokardiogramy fantomu w prezentacji M -- #2.}
+  \end{figure}
+  \begin{table}[H]
+    \centering\small\setlength{\tabcolsep}{5pt}
+    \input{tabele/#1}
+    \caption{Wychylenia punktów charakterystycznych -- #2. $y$ -- wychylenie względem osi OX,
+      odchylenie -- różnica $y$ symulacji i~$y$ rzeczywistego. Pogrubiono najmniejszy błąd.}
+  \end{table}
+  #3\par
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{tabele/wykres_#1}
+    \caption{Porównanie przebiegu rzeczywistego z symulacjami -- #2. Numery oznaczają
+      punkty charakterystyczne przebiegu rzeczywistego.}
+  \end{figure}}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \includegraphics[width=0.85\textwidth]{img/logo_PWr_kolor_poziom.png}
+
+  \vspace{1.2cm}
+
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{|>{\centering}m{4.1cm}|>{\centering}m{6.1cm}|>{\centering}m{4.2cm}|}
+    \hline
+    \small Skład grupy:
+    & \large Przetwarzanie sygnałów ultradźwiękowych w~zastosowaniach technicznych i~medycznych
+    & \small Termin zajęć:\\ Wtorek (parzysty)\\ godz. 16:15 \tabularnewline
+    \hline
+    \small 1. Jakub Gyziejewski\\ 275441\\[2ex]
+           2. Wiktor Kwiatkowski\\ 275423\\[2ex]
+           3. Piotr Siembab\\ 275418
+    & \Large Temat ćwiczenia:\\ Ultrasonokardiografia.\\ Pomiar amplitudy ruchu
+      zastawki dwudzielnej serca.
+    & \small Data wykonania ćwiczenia:\\ 20.10.2026 r. \tabularnewline
+    \hline
+  \end{tabular}
+\end{titlepage}
+
+\section{Cel ćwiczenia}
+
+Celem ćwiczenia było poznanie zasady pomiaru ruchu zastawki dwudzielnej (mitralnej) serca
+za pomocą ultrasonokardiografu pracującego w~prezentacji M oraz ocena, na ile
+płytki wykonane z~różnych materiałów nadają się do symulacji jej pracy. Na fantomie ruchu
+zastawki odtworzono prawidłową pracę zastawki oraz pięć przypadków chorobowych dla czterech
+materiałów płytki (metal, plastik, siatka z~włókna, guma). Wychylenia punktów
+charakterystycznych odczytane z~ekranu aparatu USG porównano z~pomiarami rzeczywistymi
+i~dla każdego przypadku wyznaczono błąd symulacji.
+
+\section{Przygotowanie do zajęć}
+
+\subsection{Metoda echa impulsowego}
+
+Ultrasonokardiograf działa w~oparciu o~metodę echa impulsowego. Głowica ultradźwiękowa
+wysyła krótki impuls, który rozchodzi się w~tkankach i~częściowo odbija na granicach
+ośrodków o~różnej impedancji akustycznej $Z = \rho c$, gdzie $\rho$ oznacza gęstość ośrodka, a~$c$ prędkość rozchodzenia się fali
+ultradźwiękowej w~tym ośrodku. Ta sama głowica odbiera następnie powracające echa. Znając $c$ i~czas $t$ między nadaniem impulsu
+a~odebraniem echa, wyznacza się odległość od głowicy do granicy odbijającej:
+\begin{equation}
+  d = \frac{c\,t}{2},
+\end{equation}
+gdzie czynnik $2$ wynika z~tego, że fala pokonuje drogę do granicy i~z~powrotem.
+W~tkankach miękkich przyjmuje się $c \approx 1540$~m/s, co daje ok. $13$~$\mu$s opóźnienia
+echa na każdy centymetr głębokości \cite{stoylen}.
+
+\subsection{Prezentacje A, M i 2D}
+
+Odebrane echa można zobrazować na kilka sposobów
+(rys.~\ref{fig:prezentacje}):
+\begin{itemize}
+  \item \textbf{prezentacja A} (\emph{amplitude}) -- na osi poziomej odkładany jest czas,
+    czyli głębokość, a~na osi pionowej amplituda ech. Ruch obiektu objawia się
+    przesuwaniem się jego echa wzdłuż podstawy czasu,
+  \item \textbf{prezentacja M} (\emph{motion}) --
+    amplituda echa moduluje jasność plamki, a~linia głębokości jest
+    powoli przesuwana prostopadle do swojego kierunku. Struktury nieruchome rysują linie
+    proste, a~ruchome -- krzywe odwzorowujące ich wychylenie w~czasie,
+  \item \textbf{prezentacja 2D} -- obraz dwuwymiarowy w~czasie rzeczywistym, uzyskiwany
+    z~jednej głowicy wykonującej ruch obrotowy lub wahadłowy albo z~wielu przetworników.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{img/prezentacje_a_m.jpg}
+  \caption{Obraz ruchomego obiektu w~prezentacjach A, M i~2D (na podstawie
+    \cite{golanowski}).}
+  \label{fig:prezentacje}
+\end{figure}
+
+\subsection{Rekonstrukcja obrazu w prezentacji M}
+
+W~prezentacji M głowica jest nieruchoma i~wysyła wiązkę stale wzdłuż tej samej linii.
+Każdy kolejny impuls daje jedną linię obrazu: echa z~różnych głębokości są
+zamieniane na punkty o~jasności zależnej od ich amplitudy i~ustawiane wzdłuż osi pionowej
+zgodnie z~zależnością $d = ct/2$. Kolejne linie są rysowane obok siebie, więc oś pozioma staje się
+osią czasu. Gdy granica tkanki (np. płatek zastawki) zbliża się do głowicy lub od niej
+oddala, jej punkt przesuwa się po kolejnych liniach i~powstaje krzywa ruchu
+(rys.~\ref{fig:zasada_m}). Z~naniesionych skal głębokości i~czasu można odczytać wychylenie
+struktury, jej prędkość oraz czasy otwierania i~zamykania zastawki.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.38\textwidth]{img/prezentacja_m.jpg}
+  \caption{Zasada prezentacji M: G -- głowica, W -- wiązka, PK -- prawa komora,
+    LK -- lewa komora, LP -- lewy przedsionek, P -- podstawa czasu, M -- obraz w~prezentacji
+    M, EKG -- elektrokardiogram \cite{golanowski}.}
+  \label{fig:zasada_m}
+\end{figure}
+
+\subsection{Pomiar wychylenia zastawki dwudzielnej}
+
+Aby uzyskać charakterystyczny zapis zastawki dwudzielnej, głowicę przykłada
+się w~czwartym lewym międzyżebrzu przy mostku. Echo przedniego płatka zastawki pojawia się
+tuż za echem przegrody, w~świetle lewej komory, w~odległości ok. $5$--$7$~cm od głowicy.
+Płatek wykonuje szybki ruch otwarcia w~kierunku głowicy, następnie powolne zamykanie
+w~okresie rozkurczu komory, ponowne otwarcie po skurczu przedsionka i~zamknięcie na czas
+skurczu komory (rys.~\ref{fig:krzywa}). Wychylenie zastawki to położenie
+punktów charakterystycznych krzywej względem osi czasu OX, mierzone
+wzdłuż osi głębokości. Przy zmianach chorobowych kształt krzywej się
+zmienia.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{img/krzywa_zastawki.jpg}
+  \caption{Schemat ruchu przedniego płatka zastawki dwudzielnej
+    \cite{golanowski, instrukcja}.}
+  \label{fig:krzywa}
+\end{figure}
+
+\section{Stanowisko pomiarowe}
+
+Stanowisko (rys.~\ref{fig:stanowisko}) składa się z~fantomu ruchu zastawki oraz aparatu
+USG. Komputer PC steruje przez interfejs RS-232 sterownikiem silników krokowych, który za
+pośrednictwem mechanizmu przesuwu i~aluminiowego ramienia porusza płytką zanurzoną
+w~szklanym zbiorniku z~wodą. Płytka pełni rolę sztucznej zastawki
+i~porusza się według zadanej funkcji ruchu. Do ścianki zbiornika
+przyłożona jest liniowa głowica USG, a~aparat rejestruje ruch płytki w~prezentacji M.
+Badano cztery płytki wykonane z~metalu, plastiku, siatki z~włókna i~gumy.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.45\textwidth}\centering
+    \includegraphics[width=\linewidth]{img/stanowisko.jpg}\caption{}
+  \end{subfigure}\hfill
+  \begin{subfigure}{0.53\textwidth}\centering
+    \includegraphics[width=\linewidth]{img/schemat_fantomu.jpg}\caption{}
+  \end{subfigure}
+  \caption{Stanowisko pomiarowe: (a) widok, (b) schemat blokowy fantomu ruchu zastawki serca
+    \cite{instrukcja}.}
+  \label{fig:stanowisko}
+\end{figure}
+
+\section{Przebieg pomiarów i metoda opracowania}
+
+Dla każdej z~czterech płytek zasymulowano sześć przypadków ruchu zastawki: prawidłową
+pracę, małe zwężenie, ciasne zwężenie, niedomykalność, wypadanie oraz wypadanie typu
+mezotelesystolicznego. Po zatrzymaniu obrazu w~prezentacji M zaznaczano znacznikami
+,,+'' kolejne punkty charakterystyczne przebiegu, zaczynając od punktu leżącego na linii
+spoczynkowej płytki. Aparat wyświetla przy każdym znaczniku odległość od poprzedniego
+znacznika w~milimetrach.
+
+\subsection{Przeliczenie układów odniesienia}
+
+Wartości rzeczywiste podane są jako wychylenia względem osi czasu OX,
+natomiast aparat USG podaje odległości między kolejnymi punktami jako wartości bezwzględne.
+Znak każdej różnicy $\Delta y$ ustalono na podstawie kierunku zmiany na ekranie (ruch
+w~górę -- dodatni). Za oś OX przyjęto pierwszy znacznik, leżący na linii spoczynkowej.
+Wychylenie $i$-tego punktu względem osi OX jest sumą odczytanych różnic:
+\begin{equation}
+  y_i = \sum_{k=1}^{i} \Delta y_k.
+\end{equation}
+Do dalszej analizy wybrano układ względem osi OX, ponieważ w~nim podane są pomiary
+rzeczywiste. Zgodnie z~instrukcją porównywano tylko wychylenia
+punktów, a~nie czasy ich wystąpienia, ponieważ fantom nie odtwarza tak szybkich zmian
+w~czasie. Na wykresach punkty symulacji naniesiono w~chwilach odpowiadających zapisowi
+rzeczywistemu wyłącznie dla czytelności.
+
+\subsection{Błąd symulacji}
+
+Jako miarę błędu symulacji przyjęto pierwiastek błędu średniokwadratowego (RMSE):
+\begin{equation}
+  \mathrm{RMSE} = \sqrt{\frac{1}{N} \sum_{i=1}^{N} \left( y_i^{\mathrm{sym}} -
+    y_i^{\mathrm{rz}} \right)^2},
+\end{equation}
+gdzie $N$ -- liczba punktów charakterystycznych przypadku, $y_i^{\mathrm{sym}}$ --
+wychylenie zmierzone na fantomie, $y_i^{\mathrm{rz}}$ -- wychylenie rzeczywiste.
+Obliczenia wykonano w~arkuszu kalkulacyjnym.
+
+\section{Wyniki pomiarów}
+
+\subsection{Prawidłowa praca zastawki}
+\przypadek{prawidlowa}{prawidłowa praca zastawki}{Najmniejszy błąd uzyskano dla gumy
+  ($0{,}76$~mm), której odchylenia w~żadnym punkcie nie przekroczyły $1$~mm. Dla metalu
+  i~plastiku wyniki były zbliżone ($1{,}51$ i~$1{,}46$~mm). Największy błąd wystąpił dla
+  siatki ($3{,}02$~mm), z~odchyleniem $5$~mm w~punktach 2 i~3.}
+
+Wszystkie płytki odtworzyły kształt przebiegu z~siedmioma punktami. Maksymalne wychylenie
+zawyżono o~$1$--$2$~mm. Dla metalu, plastiku i~gumy dobrze odwzorowano spadek do ok. $8$~mm po
+pierwszym maksimum. Dla siatki go nie odtworzono ($13$~mm zamiast $8$~mm), przez co błąd
+jest tu wyraźnie największy.
+
+\subsection{Małe zwężenie zastawki dwudzielnej}
+\przypadek{male_zwezenie}{małe zwężenie zastawki dwudzielnej}{Dla metalu i~gumy uzyskano najmniejszy,
+  jednakowy błąd ($1{,}34$~mm), ponieważ ich wychylenia względem osi OX są identyczne.
+  Plastik różni się od nich tylko w~ostatnim punkcie ($1{,}41$~mm). Błąd siatki jest ok. trzy
+  razy większy ($4{,}27$~mm), z~odchyleniem do $6$~mm w~punkcie 3.}
+
+Dla metalu, plastiku i~gumy odczyty były niemal identyczne, z~maksimum zawyżonym o~$2$~mm.
+W~zapisie z~siatki zanikło niewielkie obniżenie po maksimum (trzy punkty na poziomie
+$31$~mm), a~przebieg nie wrócił do linii spoczynkowej.
+
+\subsection{Ciasne zwężenie zastawki dwudzielnej}
+\przypadek{ciasne_zwezenie}{ciasne zwężenie zastawki dwudzielnej}{Najmniejszy błąd uzyskano dla gumy
+  ($1{,}00$~mm), a~jej największe odchylenie to $2$~mm w~ostatnim punkcie. Dla metalu
+  RMSE wyniósł $1{,}73$~mm. Błąd plastiku ($2{,}90$~mm) wynika głównie z~odchylenia $6$~mm
+  w~punkcie 1, a~na błąd siatki ($3{,}29$~mm) składają się odchylenie $5$~mm w~punkcie 1
+  oraz $4$ i~$3$~mm w~dwóch ostatnich punktach.}
+
+Najbliższy zapisowi rzeczywistemu był przebieg z~gumy. Dla plastiku i~siatki pierwszy
+punkt odczytano znacznie wyżej niż w~zapisie rzeczywistym ($7$ i~$6$~mm zamiast $1$~mm),
+ale drugi punkt ma już wartość zgodną z~tym zapisem ($6$~mm), więc było to odchylenie lokalne.
+
+\subsection{Niedomykalność zastawki dwudzielnej}
+\przypadek{niedomykalnosc}{niedomykalność zastawki dwudzielnej}{Najmniejszy błąd uzyskano dla metalu
+  ($1{,}50$~mm), a~następnie dla gumy ($1{,}73$~mm) i~plastiku ($2{,}18$~mm). Dla wszystkich
+  materiałów pierwszy punkt jest zaniżony o~$2$--$3$~mm. Największy błąd uzyskano dla siatki
+  ($3{,}50$~mm), której odchylenie narasta do $5$~mm w~ostatnim punkcie.}
+
+Metal, plastik i~guma odtworzyły przebieg z~maksimum zawyżonym o~$1$--$3$~mm. Dla siatki
+spadek po maksimum był za mały ($3$~mm zamiast $5$~mm), a~przebieg zakończył się
+$5$~mm nad linią spoczynkową.
+
+\subsection{Wypadanie zastawki dwudzielnej}
+\przypadek{wypadanie}{wypadanie zastawki dwudzielnej}{Najmniejszy błąd uzyskano dla plastiku
+  ($1{,}22$~mm), a~wyniki dla gumy ($1{,}35$~mm) i~metalu ($1{,}41$~mm) różnią się od niego
+  o~mniej niż $0{,}2$~mm. Dla wszystkich materiałów punkt 1 jest zawyżony o~$2$~mm. Błąd siatki ($2{,}45$~mm)
+  wynika głównie z~odchylenia $5$~mm w~punkcie 2.}
+
+Dla metalu, plastiku i~gumy wyniki były bardzo zbliżone, z~głównym maksimum zawyżonym
+o~$2$~mm. Dla siatki minimum po pierwszym szczycie było płytsze ($13$~mm zamiast $8$~mm).
+
+\subsection{Wypadanie zastawki typu mezotelesystolicznego}
+\przypadek{wypadanie_mezotel}{wypadanie zastawki typu mezotelesystolicznego}{Najmniejszy błąd
+  uzyskano dla gumy ($0{,}94$~mm), a~następnie dla metalu ($1{,}22$~mm) i~plastiku ($1{,}37$~mm).
+  Dla siatki błąd był największy ($1{,}97$~mm), z~odchyleniem $4$~mm w~punkcie 3, ale jest to
+  jej najmniejszy błąd spośród wszystkich przypadków.}
+
+Jest to najbardziej złożony przebieg (osiem punktów), mimo to dla wszystkich materiałów
+odtworzono go dobrze. Dla siatki zapis ponownie nie wrócił po pierwszym maksimum do linii
+spoczynkowej ($4$~mm zamiast $0$~mm).
+
+\section{Analiza błędów}
+
+Zestawienie wartości RMSE dla wszystkich materiałów i~przypadków przedstawia
+tabela~\ref{tab:rmse}. Pogrubiono najmniejszy błąd w~każdym wierszu.
+
+\begin{table}[H]
+  \centering\small
+  \input{tabele/rmse}
+  \caption{Wartości RMSE [mm] symulacji względem pomiarów rzeczywistych.}
+  \label{tab:rmse}
+\end{table}
+
+Najmniejszy średni błąd dla wszystkich przypadków uzyskano dla gumy ($1{,}19$~mm),
+następnie dla metalu ($1{,}45$~mm) i~plastiku ($1{,}76$~mm). Dla siatki z~włókna błąd był
+największy ($3{,}08$~mm), również w~każdym przypadku z~osobna.
+
+Na wynik wpływa kilka źródeł błędów:
+\begin{itemize}
+  \item Rozdzielczość odczytu aparatu wynosi $1$~mm, a~znaczniki ustawiano ręcznie na
+    rozmytej krawędzi echa. Różnice RMSE między gumą, metalem i~plastikiem są rzędu
+    $0{,}5$~mm, czyli porównywalne z~tą niepewnością.
+  \item Każdy przypadek zmierzono tylko raz.
+  \item W~układzie względem osi OX wychylenie jest sumą odczytanych różnic, więc błąd
+    zaokrąglenia każdego odczytu przenosi się na dalsze punkty.
+  \item Przebieg dla siatki jest wygładzony, a~małe zmiany wychylenia ($2$--$5$~mm) zanikają,
+    prawdopodobnie dlatego, że fala częściowo przechodzi przez oczka siatki.
+\end{itemize}
+
+\section{Wnioski}
+
+\begin{itemize}
+  \item Prezentacja M pozwala odczytać amplitudę ruchu struktur serca jako odległość punktów
+    krzywej od linii odniesienia wzdłuż osi głębokości. Odległość wynika z~czasu przelotu
+    impulsu, $d = ct/2$, więc dokładność zależy od przyjętej prędkości dźwięku.
+  \item Fantom z~płytkami litymi (guma, metal, plastik) odtworzył kształt wszystkich sześciu
+    przebiegów z~RMSE od $0{,}76$ do $2{,}90$~mm.
+  \item Ogólnie najlepiej do symulacji wszystkich przypadków nadaje się guma (średni RMSE
+    $1{,}19$~mm). Była najlepsza w~czterech z~sześciu przypadków (w~jednym na równi
+    z~metalem). Metal był niewiele gorszy
+    ($1{,}45$~mm) i~najlepszy dla niedomykalności, a~plastik -- dla wypadania zastawki.
+  \item Siatka z~włókna najsłabiej nadaje się do symulacji (średni RMSE $3{,}08$~mm), ponieważ
+    mniejsze zmiany wychylenia zanikają w~jej zapisie.
+  \item Maksima wychyleń odczytane z~aparatu są nieco większe od rzeczywistych.
+    Różnice między najlepszymi materiałami są porównywalne z~rozdzielczością odczytu,
+    dlatego do pewniejszego rozstrzygnięcia należałoby powtórzyć pomiary kilka razy.
+\end{itemize}
+
+\section{Podział pracy}
+
+\begin{enumerate}
+  \item \textbf{Wiktor Kwiatkowski} -- wstęp teoretyczny, opis stanowiska.
+  \item \textbf{Jakub Gyziejewski} -- odczyt wyników, obliczenia RMSE, tabele.
+  \item \textbf{Piotr Siembab} -- wykresy, opis wyników, analiza błędów.
+\end{enumerate}
+Wnioski końcowe opracowano wspólnie przez wszystkich członków grupy.
+
+\newpage
+
+\begin{thebibliography}{9}
+  \bibitem{golanowski} J. Golanowski, T. Gudra, \emph{Pomiarowe urządzenia ultradźwiękowe},
+    rozdz. 12: Ultrasonokardiografia, s. 129--135, Politechnika Wrocławska.
+  \bibitem{instrukcja} \emph{PSUwZTiM -- ćwiczenie 1. Ultrasonokardiografia. Pomiar
+    amplitudy ruchu zastawki dwudzielnej serca}, instrukcja do ćwiczenia.
+  \bibitem{pomiary} \emph{Rzeczywiste pomiary zastawki}, tabele 7.1--7.6, materiały do
+    ćwiczenia.
+  \bibitem{stoylen} A. St{\o}ylen, \emph{Basic ultrasound for clinicians}, NTNU,
+    \url{https://stoylen.folk.ntnu.no/strainrate/Basic_ultrasound.html}
+    (dostęp: 03.11.2026).
+  \bibitem{nhlbi} National Heart, Lung, and Blood Institute, \emph{Heart Valve Diseases:
+    Types}, \url{https://www.nhlbi.nih.gov/health/heart-valve-diseases/types}
+    (dostęp: 03.11.2026).
+\end{thebibliography}
+
+\end{document}

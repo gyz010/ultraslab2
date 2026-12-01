@@ -1,32 +1,18 @@
-"""Wyznaczanie początku pierwszego echa algorytmem AIC (ćw. 2, zadanie c.iii).
-
-Dla każdego zapisu z defektoskopu cyfrowego (pionowy/*.txt, poziomy/*.txt):
-  1. próbki 0..255 -> napięcie u = kod/255 - 0,5 V, czas t = n / f_s,
-  2. bramka wokół spodziewanego echa: t_exp = 2 h / c +- BRAMKA_US
-     (h z nazwy pliku, c = 1490 m/s - tak jak bramka ustawiana w defektoskopie),
-  3. maksimum |u| w bramce, okno 1 = [max - 25 us, max] (nie wcześniej niż
-     początek bramki) -> minimum AIC(k),
-  4. okno 2 = [k1 - 4 us, k1 + 4 us] -> minimum AIC(k) = początek echa,
-gdzie (Pruchnicki, Opieliński, VPS 32(1) 2021115, 2021):
-  AIC(k) = k ln var(x[1..k]) + (N - k - 1) ln var(x[k+1..N]).
-
-Wynik: wyniki_aic.csv (czasy wszystkich zapisów) i aic_przebieg.csv (sygnał i AIC
-w oknie 1 dla przykładowego zapisu). Oba pliki wkleja się do arkusz.ods.
-Uruchomienie: python aic.py
-"""
-
 import csv
+from itertools import zip_longest
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import numpy as np
 
-HERE = Path(__file__).parent
-C_WODA = 1490.0  # m/s, tylko do ustawienia bramki
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "tabele"
+C_WODA = 1490.0
 BRAMKA_US = 10.0
-STREFA_MARTWA_US = 8.0  # impuls nadawczy i jego wybrzmiewanie
+STREFA_MARTWA_US = 8.0
 OKNO1_US = 25.0
 OKNO2_US = 4.0
-PRZYKLAD = ("poziomy", 35)
+MARCZAK = [1402.385, 5.038813, -0.05799136, 0.0003287156, -1.398845e-6, 2.78786e-9]
 
 
 def wczytaj(path):
@@ -35,12 +21,11 @@ def wczytaj(path):
     naglowek = dict(l.split(":", 1) for l in lines[kreski[0] + 1 : kreski[1]])
     fs = float(naglowek["Sampling "].split()[0]) * 1e6
     kody = np.array([int(l) for l in lines[kreski[1] + 1 :] if l.strip()])
-    u = kody[:-1] / 255 - 0.5  # ostatnia próbka to artefakt zapisu
+    u = kody[:-1] / 255 - 0.5
     return u, fs
 
 
 def aic(x):
-    """AIC(k) dla k = 2..N-2; k to liczba próbek pierwszego odcinka okna."""
     n = len(x)
     k = np.arange(2, n - 1)
     s1, s2 = np.cumsum(x), np.cumsum(x * x)
@@ -50,7 +35,7 @@ def aic(x):
 
 
 def poczatek_echa(u, fs, h_mm):
-    us = fs * 1e-6  # próbek na mikrosekundę
+    us = fs * 1e-6
     t_exp = 2 * h_mm * 1e-3 / C_WODA * 1e6
     a = int(max(STREFA_MARTWA_US, t_exp - BRAMKA_US) * us)
     b = int(min(len(u), (t_exp + BRAMKA_US) * us))
@@ -64,27 +49,71 @@ def poczatek_echa(u, fs, h_mm):
     return w2 + k2[np.argmin(a2)], (w1, k, a1)
 
 
+def liczba(wartosc):
+    return f"{wartosc:.2f}".replace(".", ",").replace("-", "$-$")
+
+
+def zapisz_tabele(wiersze):
+    naglowek = r"$h_\mathrm{ref}$ & $t_\mathrm{cz}$ & $t_\mathrm{AIC}$ & $\Delta t$ & $\Delta h$"
+    jednostki = r"[mm] & [$\mu$s] & [$\mu$s] & [$\mu$s] & [mm]"
+    linie = [
+        r"\begin{tabular}{ccccc ccccc}",
+        r"\toprule",
+        r"\multicolumn{5}{c}{Zbiornik pionowy} & \multicolumn{5}{c}{Zbiornik poziomy} \\",
+        r"\cmidrule(lr){1-5}\cmidrule(lr){6-10}",
+        " & ".join([naglowek] * 2) + r" \\",
+        "{}" + " & ".join([jednostki] * 2) + r" \\",
+        r"\midrule",
+    ]
+    for lewy, prawy in zip_longest(wiersze["pionowy"], wiersze["poziomy"], fillvalue=" & & & &"):
+        linie.append(f"{lewy} & {prawy}" + r" \\")
+    linie.extend([r"\bottomrule", r"\end{tabular}"])
+    (OUT / "aic.tex").write_text("\n".join(linie) + "\n", encoding="utf-8")
+
+
+def zapisz_wykresy(t, u, a1, t_aic, t_cz):
+    for wartosci, etykieta, nazwa in [(u, "Napięcie [V]", "u"), (a1, "AIC", "aic")]:
+        fig, ax = plt.subplots(figsize=(7, 2.4))
+        fig.subplots_adjust(left=0.15, right=0.98, bottom=0.22, top=0.96)
+        ax.plot(t, wartosci, linewidth=1.2)
+        ax.axvline(t_aic, color="tab:orange", label=f"AIC {liczba(t_aic)} µs")
+        ax.axvline(t_cz, color="tab:green", linestyle="--", label=f"Odczyt ręczny {liczba(t_cz)} µs")
+        ax.set(xlim=(45, 49), xlabel="Czas [µs]", ylabel=etykieta)
+        ax.grid(alpha=0.25)
+        ax.legend(loc="upper left")
+        fig.savefig(OUT / f"wykres_aic_{nazwa}.png", dpi=300)
+        plt.close(fig)
+
+
 def main():
-    wyniki = []
-    for zb, jedn, mnoznik in (("pionowy", "cm", 10), ("poziomy", "mm", 1)):
-        pliki = sorted(HERE.glob(f"{zb}/*{jedn}.txt"), key=lambda p: int(p.stem[: -len(jedn)]))
-        for p in pliki:
-            h = int(p.stem[: -len(jedn)]) * mnoznik
-            u, fs = wczytaj(p)
+    wiersze = {"pionowy": [], "poziomy": []}
+    wyniki = [("zbiornik", "h_ref_mm", "t_AIC_us")]
+    with (HERE / "odczyty_aic.csv").open(newline="", encoding="utf-8") as plik:
+        odczyty = csv.reader(plik)
+        next(odczyty)
+        for zb, h, t_cz, temperatura in odczyty:
+            h, t_cz = int(h), float(t_cz)
+            nazwa = f"{h // 10}cm.txt" if zb == "pionowy" else f"{h}mm.txt"
+            u, fs = wczytaj(HERE / zb / nazwa)
             i, (w1, k, a1) = poczatek_echa(u, fs, h)
-            wyniki.append((zb, h, i / fs * 1e6))
-            print(f"{zb:8s} {h:4d} mm  t_AIC = {i / fs * 1e6:8.2f} us")
-            if (zb, h) == PRZYKLAD:
-                with open(HERE / "aic_przebieg.csv", "w", newline="", encoding="utf-8") as f:
-                    out = csv.writer(f)
-                    out.writerow(["t_us", "u_V", "AIC"])
-                    for kk, v in zip(k, a1):
-                        n = w1 + kk
-                        out.writerow([f"{n / fs * 1e6:.2f}", f"{u[n]:.4f}", f"{v:.1f}"])
-    with open(HERE / "wyniki_aic.csv", "w", newline="", encoding="utf-8") as f:
-        out = csv.writer(f)
-        out.writerow(["zbiornik", "h_ref_mm", "t_AIC_us"])
-        out.writerows((zb, h, f"{t:.2f}") for zb, h, t in wyniki)
+            t_aic = i / fs * 1e6
+            dt = t_cz - t_aic
+            c = np.polynomial.polynomial.polyval(float(temperatura), MARCZAK)
+            dh = c * dt / 2000
+            wiersze[zb].append(" & ".join([str(h), *(liczba(x) for x in (t_cz, t_aic, dt, dh))]))
+            wyniki.append((zb, h, f"{t_aic:.2f}"))
+            if (zb, h) == ("poziomy", 35):
+                n = w1 + k
+                t = n / fs * 1e6
+                zapisz_wykresy(t, u[n], a1, t_aic, t_cz)
+                with (HERE / "aic_przebieg.csv").open("w", newline="", encoding="utf-8") as przebieg:
+                    zapis = csv.writer(przebieg, lineterminator="\n")
+                    zapis.writerow(["t_us", "u_V", "AIC"])
+                    zapis.writerows((f"{czas:.2f}", f"{napiecie:.4f}", f"{aic:.1f}")
+                                    for czas, napiecie, aic in zip(t, u[n], a1))
+    with (HERE / "wyniki_aic.csv").open("w", newline="", encoding="utf-8") as plik:
+        csv.writer(plik, lineterminator="\n").writerows(wyniki)
+    zapisz_tabele(wiersze)
 
 
 if __name__ == "__main__":

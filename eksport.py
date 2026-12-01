@@ -1,6 +1,6 @@
 """Eksport wyników z arkusz.ods do tabele/ (tabele .tex i wykresy .png).
 
-Wszystkie obliczenia i wykresy są w arkusz.ods; ten skrypt tylko je wyciąga:
+Skrypt eksportuje wyniki zapisane w arkuszu:
 liczby czyta z komórek (w formacie ustawionym w arkuszu), a wykresy Calc
 zapisuje jako PNG. Wymaga LibreOffice - skrypt sam uruchamia się ponownie
 Pythonem dołączonym do LibreOffice (moduł uno).
@@ -144,30 +144,6 @@ def summary_table(doc):
     (OUT / "podsumowanie.tex").write_text(t, encoding="utf-8")
 
 
-def aic_table(doc):
-    sh = doc.Sheets.getByName("AIC")
-    found, r = {}, 4  # wiersze wyników ciągiem od 4. do pierwszego pustego
-    while sh.getCellRangeByName(f"A{r}").String in ROWS:
-        found.setdefault(sh.getCellRangeByName(f"A{r}").String, []).append(r)
-        r += 1
-    left, right = found["pionowy"], found["poziomy"]
-    body = []
-    for i in range(max(len(left), len(right))):
-        part = []
-        for rs in (left, right):
-            part.append(" & ".join(cell(sh, f"{c}{rs[i]}") for c in "BCDEG") if i < len(rs)
-                        else " & & & &")
-        body.append(" & ".join(part) + " \\\\")
-    t = table("ccccc ccccc", [
-        "\\multicolumn{5}{c}{Zbiornik pionowy} & \\multicolumn{5}{c}{Zbiornik poziomy} \\\\",
-        "\\cmidrule(lr){1-5}\\cmidrule(lr){6-10}",
-        ("$h_\\mathrm{ref}$ & $t_\\mathrm{cz}$ & $t_\\mathrm{AIC}$ & $\\Delta t$ & $\\Delta h$ & " * 2)[:-3]
-        + " \\\\",
-        "{}" + ("[mm] & [$\\mu$s] & [$\\mu$s] & [$\\mu$s] & [mm] & " * 2)[:-3] + " \\\\",
-    ], body)
-    (OUT / "aic.tex").write_text(t, encoding="utf-8")
-
-
 def main():
     OUT.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -177,7 +153,6 @@ def main():
             for name in ROWS:
                 tank_tables(doc, name)
             summary_table(doc)
-            aic_table(doc)
             export_charts(doc, ctx)
         finally:
             doc.close(True)

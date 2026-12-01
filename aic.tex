@@ -1,27 +1,11 @@
+\newpage
 \section{Wyznaczanie początku echa metodą Akaikego}
 
-Skrypt \texttt{aic.py} wyznacza początek echa z~próbek defektoskopu. Kryterium informacyjne
-Akaikego, oznaczane jako AIC, porównuje wariancje próbek po obu stronach badanego punktu.
-
-Skrypt szuka maksimum amplitudy w~bramce obejmującej po 10~$\mu$s z~każdej strony
-spodziewanego czasu echa. Pierwsze minimum AIC wyznacza w~odcinku do 25~$\mu$s przed
-maksimum, w~granicach bramki. Następnie zawęża analizę do 4~$\mu$s po obu stronach
-pierwszego minimum. Nowe minimum wyznacza początek echa. Skrypt porównuje wynik
-z~odczytem ręcznym i~tworzy wykresy w~Matplotlib.
-
-\begin{figure}[H]
-  \centering
-  \begin{subfigure}{\textwidth}\centering
-    \includegraphics[width=0.9\linewidth]{tabele/wykres_aic_u.png}
-    \caption{Przebieg napięcia w~pobliżu początku echa.}
-  \end{subfigure}\\[1mm]
-  \begin{subfigure}{\textwidth}\centering
-    \includegraphics[width=0.9\linewidth]{tabele/wykres_aic_aic.png}
-    \caption{Wartości AIC w~pokazanym fragmencie pierwszego okna.}
-  \end{subfigure}
-  \caption{Początek echa w~zbiorniku poziomym dla wysokości 35~mm.}
-  \label{fig:aic}
-\end{figure}
+Algorytm w~pliku \texttt{aic.py} szuka maksimum modułu sygnału w~pobliżu spodziewanego
+czasu echa. W~oknie kończącym się na tym maksimum oblicza AIC z~wariancji próbek po
+obu stronach każdego rozważanego podziału sygnału. Następnie powtarza obliczenia
+w~węższym oknie wokół pierwszego minimum AIC. Próbkę odpowiadającą drugiemu minimum
+przyjmuje jako początek echa.
 
 \begin{table}[H]
   \centering\small\setlength{\tabcolsep}{4pt}
@@ -31,8 +15,3 @@ z~odczytem ręcznym i~tworzy wykresy w~Matplotlib.
     różnica wysokości wynosi $\Delta h = c\,\Delta t/2$.}
   \label{tab:aic}
 \end{table}
-
-Algorytm wskazał wcześniejszy początek echa w~20 z~21 zapisów. Średnie wyprzedzenie wyniosło
-0,19~$\mu$s w~zbiorniku poziomym i~0,77~$\mu$s w~pionowym. Największa różnica wyniosła
-2,55~$\mu$s przy wysokości 40~mm w~zbiorniku pionowym. Po zastosowaniu AIC obliczone
-wysokości nadal przewyższały odczyty z~linijki we wszystkich punktach.

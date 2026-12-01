@@ -17,8 +17,7 @@
 \captionsetup[table]{name=Tab.}
 
 % Część z algorytmem AIC (ocena 5,5) jest w aic.tex. Zakomentowanie linii
-% \input{aic} usuwa ją razem z pozycją w bibliografii.
-\newif\ifaic
+% \input{aic} usuwa tę część.
 
 \begin{document}
 
@@ -59,7 +58,7 @@ dla zbiorników pomiarowych.
 
 Ultradźwiękowe poziomomierze dzieli się na kontaktowe, w~których przetwornik styka się
 z~badanym materiałem, i~bezkontaktowe, w~których fala wchodzi do cieczy przez ściankę
-zbiornika lub przez warstwę gazu \cite{golanowski}. Pomiar można prowadzić od strony cieczy
+zbiornika lub przez warstwę gazu. Pomiar można prowadzić od strony cieczy
 albo od strony powietrza (rys.~\ref{fig:metody}). W~ćwiczeniu zastosowano metodę echa od
 powierzchni cieczy z~jedną głowicą nadawczo-odbiorczą przyłożoną od spodu do dna zbiornika
 (rys.~\ref{fig:metody}a): impuls przechodzi przez dno i~ciecz, odbija się od granicy
@@ -72,21 +71,21 @@ ciecz--powietrze i~wraca do tej samej głowicy.
     przetwornikiem nadawczo-odbiorczym, b)~echo od powierzchni cieczy z~osobnym nadajnikiem
     i~odbiornikiem, c)~echo od przeciwległej ścianki, d)~przepuszczanie, e)~echo od strony
     powietrza z~jednym przetwornikiem, f)~echo od strony powietrza z~dwoma przetwornikami,
-    g)~pomiar wytłumienia przetwornika \cite{golanowski}.}
+    g)~pomiar wytłumienia przetwornika.}
   \label{fig:metody}
 \end{figure}
 
 \subsection{Metoda echa}
 
 Odległość $L$ od przetwornika do powierzchni cieczy wyznacza się z~czasu $t$ przejścia
-impulsu tam i~z~powrotem \cite{golanowski}:
+impulsu tam i~z~powrotem:
 \begin{equation}
   L = \frac{c\,t}{2},
   \label{eq:echo}
 \end{equation}
 gdzie $c$ -- prędkość dźwięku w~cieczy. Prędkość ta zależy od temperatury, dlatego dla
 wody wyznacza się ją ze zmierzonej temperatury $T$ (w~$^\circ$C, zakres 0--100\,$^\circ$C)
-wzorem Marczaka \cite{instrukcja, marczak}:
+wzorem Marczaka:
 \begin{equation}
   c(T) = \sum_{i=0}^{5} k_i\,T^i,
   \label{eq:marczak}
@@ -107,12 +106,12 @@ ze współczynnikami $k_i$ z~tabeli~\ref{tab:ki}.
     5 & $2{,}787860\cdot10^{-9}$ \\
     \bottomrule
   \end{tabular}
-  \caption{Współczynniki wzoru (\ref{eq:marczak}) \cite{instrukcja}; $c$ w~m/s dla $T$
+  \caption{Współczynniki wzoru (\ref{eq:marczak}); $c$ w~m/s dla $T$
     w~$^\circ$C.}
   \label{tab:ki}
 \end{table}
 
-Zmierzony czas zawiera nie tylko przejście przez ciecz \cite{golanowski}:
+Zmierzony czas zawiera nie tylko przejście przez ciecz:
 \begin{equation}
   t = t_n + 2t_d + 2t_h + t_o + t_z,
   \label{eq:czas}
@@ -143,8 +142,7 @@ Długość łuku zajętego przez ciecz wynosi $l = \alpha r$, a~pole wycinka ko�
 \begin{equation}
   P_w = \frac{\alpha}{2\pi}\,\pi r^2 = \frac{1}{2}\,r^2\alpha
 \end{equation}
-($\alpha$ w~radianach; w~stopniach $P_w = \frac{\alpha}{360^\circ}\pi r^2$
-\cite{instrukcja}). Od wycinka odejmuje się trójkąt o~ramionach $r$ i~kącie $\alpha$
+($\alpha$ w~radianach; w~stopniach $P_w = \frac{\alpha}{360^\circ}\pi r^2$). Od wycinka odejmuje się trójkąt o~ramionach $r$ i~kącie $\alpha$
 między nimi:
 \begin{equation}
   P_\triangle = \frac{1}{2}\,r^2\sin\alpha,
@@ -255,7 +253,7 @@ podłączano do jednego z~dwóch defektoskopów (rys.~\ref{fig:defektoskopy}):
     \includegraphics[width=\linewidth]{img/schemat_zbiorniki.png}\caption{}
   \end{subfigure}
   \caption{Stanowisko pomiarowe: (a) widok, (b) schemat pomiaru poziomu w~zbiorniku pionowym
-    i~poziomym \cite{instrukcja}.}
+    i~poziomym.}
   \label{fig:stanowisko}
 \end{figure}
 
@@ -268,7 +266,7 @@ podłączano do jednego z~dwóch defektoskopów (rys.~\ref{fig:defektoskopy}):
     \includegraphics[width=\linewidth]{img/program.jpg}\caption{}
   \end{subfigure}
   \caption{Defektoskopy: (a) analogowy Unipan typ 510, (b) program do
-    obsługi defektoskopu cyfrowego \cite{instrukcja}.}
+    obsługi defektoskopu cyfrowego.}
   \label{fig:defektoskopy}
 \end{figure}
 
@@ -321,7 +319,7 @@ w~tabeli~\ref{tab:zakresy}.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.6\textwidth]{img/di40_ekran.png}
-  \caption{Odczyt czasu na ekranie defektoskopu analogowego (DI-40) \cite{instrukcja}.
+  \caption{Odczyt czasu na ekranie defektoskopu analogowego (DI-40).
     W~defektoskopie Unipan typ 510 skala ma również 10 działek i~odczyt wygląda tak samo.}
   \label{fig:di40ekran}
 \end{figure}
@@ -350,7 +348,7 @@ i~temperatury $\Delta T$. Przyjęto:
     (instrukcja podaje 1/72~MHz, ale karta pracowała z~próbkowaniem 100~MHz),
   \item dla defektoskopu analogowego $\Delta t$ równe 1/100 czasu całego ekranu $t_{ekr}$,
     czyli 0,4; 1; 2 i~4~$\mu$s dla kolejnych zakresów (tab.~\ref{tab:zakresy}),
-  \item dla temperatury $\Delta T = 0{,}1\,^\circ$C \cite{instrukcja}.
+  \item dla temperatury $\Delta T = 0{,}1\,^\circ$C.
 \end{itemize}
 Wymiary zbiorników przyjęto z~instrukcji i~traktowano jako dokładne: $r = 40$~mm,
 $L_z = 142$~mm.
@@ -446,7 +444,7 @@ odczyt cyfrowy zawyżony o~1,11~mm daje $\delta V = 10{,}8\%$.
 \label{sec:detekcja}
 
 Oba defektoskopy mierzą czas do początku echa, ale wyznaczają go inaczej
-(rys.~\ref{fig:detekcja}) \cite{instrukcja}. W~metodzie analogowej początek echa
+(rys.~\ref{fig:detekcja}). W~metodzie analogowej początek echa
 odczytuje się przy stałym poziomie detekcji, więc echo o~małej amplitudzie przekracza go
 później i~czas wychodzi zawyżony ($t_2 > t_1$). W~defektoskopie cyfrowym poziom detekcji
 ustala się jako procent amplitudy danego echa, dzięki czemu czasy dla ech silnych
@@ -456,7 +454,7 @@ i~słabych są praktycznie równe.
   \centering
   \includegraphics[width=0.75\textwidth]{img/detekcja.jpg}
   \caption{Detekcja sygnałów odbitych: (a) defektoskop analogowy -- stały poziom
-    detekcji, (b) defektoskop cyfrowy -- poziom procentowy \cite{instrukcja}.}
+    detekcji, (b) defektoskop cyfrowy -- poziom procentowy.}
   \label{fig:detekcja}
 \end{figure}
 
@@ -476,7 +474,7 @@ w~tabeli~\ref{tab:podsumowanie}.
 W~odczytach cyfrowych odchyłka ma zawsze ten sam znak, więc jest to błąd systematyczny.
 Jednym z~jego źródeł jest przejście fali przez dno, które zgodnie ze wzorem (\ref{eq:czas})
 wchodzi do zmierzonego czasu. Dla dna z~pleksi o~grubości $d = 2$~mm i~prędkości dźwięku
-$c_p \approx 2730$~m/s \cite{predkosci} czas przejścia tam i~z~powrotem wynosi
+$c_p \approx 2730$~m/s czas przejścia tam i~z~powrotem wynosi
 \begin{equation}
   2t_d = \frac{2d}{c_p} \approx 1{,}5~\mu\mathrm{s}.
 \end{equation}
@@ -520,7 +518,7 @@ $\frac{t}{2}\left|\frac{\mathrm{d}c}{\mathrm{d}T}\right|\Delta T$.
 \end{itemize}
 
 Dla zbiorników pomiarowych w~kształcie cylindrów leżących dopuszczalny względny błąd
-wskazań objętości paliwa wynosi $\pm1\%$ \cite{klasyfikacja}. Metoda cyfrowa spełnia to
+wskazań objętości paliwa wynosi $\pm1\%$. Metoda cyfrowa spełnia to
 wymaganie z~ponad dziesięciokrotnym zapasem, a~analogowa nie spełnia go w~żadnym punkcie.
 Rzeczywiste odczyty cyfrowe (tab.~\ref{tab:podsumowanie}) mają jednak błąd objętości kilka
 procent z~powodu stałego przesunięcia, więc spełnienie normy wymagałoby najpierw
@@ -574,28 +572,5 @@ wyznaczenia i~odjęcia tego opóźnienia.
   \item \textbf{Piotr Siembab} -- wykresy, opis wyników, analiza błędów.
 \end{enumerate}
 Wnioski końcowe opracowano wspólnie przez wszystkich członków grupy.
-
-\newpage
-
-\begin{thebibliography}{9}
-  \bibitem{golanowski} J. Golanowski, T. Gudra, \emph{Pomiarowe urządzenia ultradźwiękowe},
-    rozdz. 9: Urządzenie echolokacyjne do pomiaru poziomu wypełnienia zbiorników,
-    s. 73--86, Politechnika Wrocławska.
-  \bibitem{instrukcja} \emph{PSUwZTiM -- ćwiczenie 2. Pomiar poziomu cieczy w~zbiornikach},
-    instrukcja do ćwiczenia.
-  \bibitem{marczak} W. Marczak, \emph{Water as a standard in the measurements of speed of
-    sound in liquids}, J. Acoust. Soc. Am. 102(5), s. 2776--2779, 1997.
-  \bibitem{klasyfikacja} \emph{Klasyfikacja braków i~zasady ich rozliczania}, materiały do
-    ćwiczenia.
-  \bibitem{predkosci} Evident (Olympus), \emph{Material Sound Velocities},
-    \url{https://ims.evidentscientific.com/en/learn/ndt-tutorials/thickness-gauge/appendices-velocities}
-    (dostęp: 29.11.2026).
-  \ifaic
-  \bibitem{aic} P. Pruchnicki, K. J. Opieliński, \emph{A method of precise pulse onset
-    determination using the Akaike Information Criterion for Ultrasound Transmission
-    Tomography}, Vibrations in Physical Systems 32(1), 2021115, 2021,
-    DOI: 10.21008/j.0860-6897.2021.1.15.
-  \fi
-\end{thebibliography}
 
 \end{document}

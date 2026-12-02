@@ -58,7 +58,7 @@ dla zbiorników pomiarowych.
 
 Ultradźwiękowe poziomomierze dzieli się na kontaktowe, w~których przetwornik styka się
 z~badanym materiałem, i~bezkontaktowe, w~których fala wchodzi do cieczy przez ściankę
-zbiornika lub przez warstwę gazu. Pomiar można prowadzić od strony cieczy
+zbiornika lub przez warstwę gazu~\cite{golanowski}. Pomiar można prowadzić od strony cieczy
 albo od strony powietrza (rys.~\ref{fig:metody}). W~ćwiczeniu zastosowano metodę echa od
 powierzchni cieczy z~jedną głowicą nadawczo-odbiorczą przyłożoną od spodu do dna zbiornika
 (rys.~\ref{fig:metody}a): impuls przechodzi przez dno i~ciecz, odbija się od granicy
@@ -71,21 +71,21 @@ ciecz--powietrze i~wraca do tej samej głowicy.
     przetwornikiem nadawczo-odbiorczym, b)~echo od powierzchni cieczy z~osobnym nadajnikiem
     i~odbiornikiem, c)~echo od przeciwległej ścianki, d)~przepuszczanie, e)~echo od strony
     powietrza z~jednym przetwornikiem, f)~echo od strony powietrza z~dwoma przetwornikami,
-    g)~pomiar wytłumienia przetwornika.}
+    g)~pomiar wytłumienia przetwornika~\cite{golanowski}.}
   \label{fig:metody}
 \end{figure}
 
 \subsection{Metoda echa}
 
 Odległość $L$ od przetwornika do powierzchni cieczy wyznacza się z~czasu $t$ przejścia
-impulsu tam i~z~powrotem:
+impulsu tam i~z~powrotem~\cite{golanowski}:
 \begin{equation}
   L = \frac{c\,t}{2},
   \label{eq:echo}
 \end{equation}
 gdzie $c$ -- prędkość dźwięku w~cieczy. Prędkość ta zależy od temperatury, dlatego dla
 wody wyznacza się ją ze zmierzonej temperatury $T$ (w~$^\circ$C, zakres 0--100\,$^\circ$C)
-wzorem Marczaka:
+wzorem Marczaka~\cite{marczak}:
 \begin{equation}
   c(T) = \sum_{i=0}^{5} k_i\,T^i,
   \label{eq:marczak}
@@ -106,12 +106,12 @@ ze współczynnikami $k_i$ z~tabeli~\ref{tab:ki}.
     5 & $2{,}787860\cdot10^{-9}$ \\
     \bottomrule
   \end{tabular}
-  \caption{Współczynniki wzoru (\ref{eq:marczak}); $c$ w~m/s dla $T$
+  \caption{Współczynniki wzoru (\ref{eq:marczak}). Prędkość $c$ w~m/s, temperatura $T$
     w~$^\circ$C.}
   \label{tab:ki}
 \end{table}
 
-Zmierzony czas zawiera nie tylko przejście przez ciecz:
+Zmierzony czas zawiera nie tylko przejście przez ciecz~\cite{golanowski}:
 \begin{equation}
   t = t_n + 2t_d + 2t_h + t_o + t_z,
   \label{eq:czas}
@@ -142,7 +142,7 @@ Długość łuku zajętego przez ciecz wynosi $l = \alpha r$, a~pole wycinka ko�
 \begin{equation}
   P_w = \frac{\alpha}{2\pi}\,\pi r^2 = \frac{1}{2}\,r^2\alpha
 \end{equation}
-($\alpha$ w~radianach; w~stopniach $P_w = \frac{\alpha}{360^\circ}\pi r^2$). Od wycinka odejmuje się trójkąt o~ramionach $r$ i~kącie $\alpha$
+($\alpha$ w~radianach, w~stopniach $P_w = \frac{\alpha}{360^\circ}\pi r^2$). Od wycinka odejmuje się trójkąt o~ramionach $r$ i~kącie $\alpha$
 między nimi:
 \begin{equation}
   P_\triangle = \frac{1}{2}\,r^2\sin\alpha,
@@ -160,7 +160,7 @@ $\sin\alpha < 0$ i~pole trójkąta jest dodawane do wycinka.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.6\textwidth]{img/przekroj.png}
-  \caption{Przekrój poprzeczny zbiornika poziomego; zacieniony odcinek koła zajmuje ciecz.}
+  \caption{Przekrój poprzeczny zbiornika poziomego. Zacieniony odcinek koła zajmuje ciecz.}
   \label{fig:przekroj}
 \end{figure}
 
@@ -220,9 +220,7 @@ $1-\cos\alpha = \frac{2h(2r-h)}{r^2}$, więc
   = \frac{1}{2}\,r^2(1-\cos\alpha)\,\frac{\mathrm{d}\alpha}{\mathrm{d}h}
   = 2\sqrt{h(2r-h)}.
 \end{equation}
-Wyrażenie $2\sqrt{h(2r-h)}$ to długość cięciwy na poziomie cieczy, czyli szerokość jej
-powierzchni: podniesienie poziomu o~$\mathrm{d}h$ dokłada pasek o~tej szerokości.
-Ostatecznie błąd objętości w~zbiorniku poziomym wynosi
+Wyrażenie $2\sqrt{h(2r-h)}$ to długość cięciwy na poziomie cieczy. Ostatecznie błąd objętości w~zbiorniku poziomym wynosi
 \begin{equation}
   \Delta V_m = 2L_z\sqrt{h(2r-h)}\;\Delta h_m.
   \label{eq:dvpoz}
@@ -232,7 +230,7 @@ Ostatecznie błąd objętości w~zbiorniku poziomym wynosi
 
 Stanowisko (rys.~\ref{fig:stanowisko}) składa się z~dwóch cylindrycznych zbiorników
 z~pleksi o~średnicy 80~mm: pionowego o~wysokości 250~mm i~poziomego o~długości 142~mm.
-Dno, przez które przechodzi fala, ma grubość 2~mm. Do dna przykładano głowicę
+Dno, przez które przechodzi fala, ma grubość 2~mm~\cite{instrukcja}. Do dna przykładano głowicę
 nadawczo-odbiorczą 4~MHz (4L0$^\circ$20C), a~temperaturę wody mierzono termometrem
 elektronicznym. Wysokość odniesienia odczytywano z~linijki przy zbiorniku. Głowicę
 podłączano do jednego z~dwóch defektoskopów (rys.~\ref{fig:defektoskopy}):
@@ -319,7 +317,7 @@ w~tabeli~\ref{tab:zakresy}.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.6\textwidth]{img/di40_ekran.png}
-  \caption{Odczyt czasu na ekranie defektoskopu analogowego (DI-40).
+  \caption{Odczyt czasu na ekranie defektoskopu analogowego (DI-40)~\cite{instrukcja}.
     W~defektoskopie Unipan typ 510 skala ma również 10 działek i~odczyt wygląda tak samo.}
   \label{fig:di40ekran}
 \end{figure}
@@ -334,7 +332,7 @@ Każdy przebieg zapisano do pliku.
   \centering
   \includegraphics[width=0.85\textwidth]{img/ekran_cyfrowy_35mm.png}
   \caption{Przebieg zarejestrowany defektoskopem cyfrowym dla zbiornika poziomego,
-    $h_\mathrm{ref} = 35$~mm; kursor na początku echa: 48,48~$\mu$s.}
+    $h_\mathrm{ref} = 35$~mm. Kursor na początku echa: 48,48~$\mu$s.}
   \label{fig:ekran}
 \end{figure}
 
@@ -342,12 +340,13 @@ Każdy przebieg zapisano do pliku.
 \label{sec:niepewnosci}
 
 Do obliczenia błędu metody (\ref{eq:dh}) potrzebne są niepewności pomiaru czasu $\Delta t$
-i~temperatury $\Delta T$. Przyjęto:
+i~temperatury $\Delta T$. Przyjęto za instrukcją~\cite{instrukcja}:
 \begin{itemize}
   \item dla defektoskopu cyfrowego $\Delta t = 1/f_s = 10$~ns, czyli odstęp między próbkami
     (instrukcja podaje 1/72~MHz, ale defektoskop pracował z~próbkowaniem 100~MHz),
   \item dla defektoskopu analogowego $\Delta t$ równe 1/100 czasu całego ekranu $t_{ekr}$,
-    czyli 0,4; 1; 2 i~4~$\mu$s dla kolejnych zakresów (tab.~\ref{tab:zakresy}),
+    czyli od 0,4~$\mu$s dla zakresu 0,1~m do 4~$\mu$s dla zakresu 1~m
+    (tab.~\ref{tab:zakresy}),
   \item dla temperatury $\Delta T = 0{,}1\,^\circ$C.
 \end{itemize}
 Wymiary zbiorników przyjęto z~instrukcji i~traktowano jako dokładne: $r = 40$~mm,
@@ -371,27 +370,26 @@ dla $h_\mathrm{ref}$. Obliczenia i~wykresy dotyczące błędów wykonano w~arkus
   \input{tabele/pionowy_h}
   \caption{Pomiary i~wysokość słupa wody -- zbiornik pionowy. $h_\mathrm{ref}$ -- wysokość
     z~linijki, $T$ -- temperatura wody, $n$ -- liczba działek, $z$ -- zakres defektoskopu
-    analogowego, $t$ -- czas przejścia, $h$ -- wysokość ze wzoru (\ref{eq:echo}).}
+    analogowego, $t$ -- czas przejścia, $h$ -- wysokość ze wzoru (\ref{eq:echo}),
+    $\delta h$ -- błąd względny wysokości względem linijki.}
   \label{tab:pion_h}
 \end{table}
 
 \begin{table}[H]
-  \centering\small\setlength{\tabcolsep}{4pt}
+  \centering\small\setlength{\tabcolsep}{2.5pt}
   \input{tabele/pionowy_V}
   \caption{Objętość wody i~błędy -- zbiornik pionowy. $V_\mathrm{ref}$ -- objętość dla
-    $h_\mathrm{ref}$, $\Delta h_m$ -- błąd metody (\ref{eq:dh}), $\delta V$ -- błąd względem
-    linijki, $\delta V_m$ -- błąd metody.}
+    $h_\mathrm{ref}$, $\Delta h_m$ -- błąd metody (\ref{eq:dh}), $V-V_\mathrm{ref}$
+    i~$\delta V$ -- błąd bezwzględny i~względny względem linijki, $\Delta V_m$ i~$\delta V_m$
+    -- błąd metody bezwzględny i~względny.}
   \label{tab:pion_V}
 \end{table}
 
-Różnicę wysokości zmierzonej i~odczytanej z~linijki pokazano na rys.~\ref{fig:pion_h}:
-\begin{itemize}
-  \item \textbf{defektoskop cyfrowy} -- każdy odczyt jest większy od wysokości z~linijki,
-    o~0,94--3,36~mm, średnio o~2,32~mm. Błąd metody wynosi tylko 0,01--0,04~mm, więc jego
-    słupki na wykresie są mniejsze od znaczników;
-  \item \textbf{defektoskop analogowy} -- odczyty leżą po obu stronach linijki, od
-    $-2{,}36$ do $+4{,}07$~mm. Błąd metody rośnie wraz z~zakresem, od 0,30 do 3,03~mm.
-\end{itemize}
+Różnicę wysokości zmierzonej i~odczytanej z~linijki pokazano na rys.~\ref{fig:pion_h}.
+Każdy odczyt cyfrowy jest większy od wysokości z~linijki, o~0,94--3,36~mm, średnio
+o~2,32~mm. Błąd metody wynosi tu tylko 0,01--0,04~mm, więc jego słupki na wykresie są
+mniejsze od znaczników. Odczyty analogowe leżą po obu stronach linijki, od $-2{,}36$
+do $+4{,}07$~mm, a~ich błąd metody rośnie wraz z~zakresem, od 0,30 do 3,03~mm.
 
 \begin{figure}[H]
   \centering
@@ -412,23 +410,21 @@ Różnicę wysokości zmierzonej i~odczytanej z~linijki pokazano na rys.~\ref{fi
 \end{table}
 
 \begin{table}[H]
-  \centering\small\setlength{\tabcolsep}{4pt}
+  \centering\small\setlength{\tabcolsep}{2.5pt}
   \input{tabele/poziomy_V}
   \caption{Objętość wody i~błędy -- zbiornik poziomy, objętość ze wzoru (\ref{eq:vpoz}).
     Oznaczenia jak w~tab.~\ref{tab:pion_V}.}
   \label{tab:poz_V}
 \end{table}
 
-Różnicę wysokości zmierzonej i~odczytanej z~linijki pokazano na rys.~\ref{fig:poz_h}:
-\begin{itemize}
-  \item \textbf{defektoskop cyfrowy} -- również tu każdy odczyt jest większy od wysokości
-    z~linijki, o~0,68--1,88~mm, średnio o~1,24~mm;
-  \item \textbf{defektoskop analogowy} -- odczyty różnią się od linijki o~$-0{,}34$ do
-    $+0{,}66$~mm, średnio o~$+0{,}16$~mm.
-\end{itemize}
-Przy niskim poziomie wody objętość w~zbiorniku poziomym jest mała, więc to samo
-przesunięcie wysokości daje tu duży błąd objętości. Na przykład dla $h_\mathrm{ref} = 15$~mm
-odczyt cyfrowy zawyżony o~1,11~mm daje $\delta V = 10{,}8\%$.
+Różnicę wysokości zmierzonej i~odczytanej z~linijki pokazano na rys.~\ref{fig:poz_h}.
+Również tu każdy odczyt cyfrowy jest większy od wysokości z~linijki, o~0,68--1,88~mm,
+średnio o~1,24~mm. Odczyty analogowe różnią się od linijki o~$-0{,}34$ do $+0{,}66$~mm,
+średnio o~$+0{,}16$~mm.
+Poniżej połowy zbiornika szerokość powierzchni cieczy rośnie z~wysokością, więc błąd
+względny objętości jest większy od błędu względnego wysokości. Na przykład dla
+$h_\mathrm{ref} = 15$~mm odczyt cyfrowy zawyżony o~1,11~mm (7,4\%) daje
+$\delta V = 10{,}8\%$.
 
 \begin{figure}[H]
   \centering
@@ -454,7 +450,7 @@ i~słabych są praktycznie równe.
   \centering
   \includegraphics[width=0.75\textwidth]{img/detekcja.jpg}
   \caption{Detekcja sygnałów odbitych: (a) defektoskop analogowy -- stały poziom
-    detekcji, (b) defektoskop cyfrowy -- poziom procentowy.}
+    detekcji, (b) defektoskop cyfrowy -- poziom procentowy~\cite{instrukcja}.}
   \label{fig:detekcja}
 \end{figure}
 
@@ -474,7 +470,7 @@ w~tabeli~\ref{tab:podsumowanie}.
 W~odczytach cyfrowych odchyłka ma zawsze ten sam znak, więc jest to błąd systematyczny.
 Jednym z~jego źródeł jest przejście fali przez dno, które zgodnie ze wzorem (\ref{eq:czas})
 wchodzi do zmierzonego czasu. Dla dna z~pleksi o~grubości $d = 2$~mm i~prędkości dźwięku
-$c_p \approx 2730$~m/s czas przejścia tam i~z~powrotem wynosi
+$c_p \approx 2730$~m/s~\cite{evident} czas przejścia tam i~z~powrotem wynosi
 \begin{equation}
   2t_d = \frac{2d}{c_p} \approx 1{,}5~\mu\mathrm{s}.
 \end{equation}
@@ -484,22 +480,22 @@ dodatkowej wysokości
   \frac{c\cdot 2t_d}{2} \approx 1{,}1~\mathrm{mm}.
 \end{equation}
 Zgadza się to ze średnim przesunięciem w~zbiorniku poziomym (1,24~mm). W~pionowym
-przesunięcie jest większe o~ok. 1~mm (średnio 2,32~mm). Przyczyny tej różnicy nie da się
-ustalić z~tych danych; może nią być np. ustawienie zera linijki.
+przesunięcie jest większe o~ok. 1~mm (średnio 2,32~mm), co może wynikać z~ustawienia
+poziomu wody według linijki.
 
 W~odczytach analogowych nie ma jednego przesunięcia dla całej serii, błąd zależy od
 zakresu:
 \begin{itemize}
-  \item na zakresie 1~m (tylko zbiornik pionowy) wszystkie trzy odczyty są nieco za
-    krótkie, o~0,01--0,08~dz., czyli 0,6--3,2~$\mu$s. Daje to odchyłkę do $-2{,}36$~mm,
-    która mieści się w~błędzie metody na tym zakresie (ok. $\pm3$~mm);
-  \item na zakresach 0,1 i~0,25~m trzy pierwsze punkty w~zbiorniku pionowym są zawyżone
-    o~0,4--0,5~dz.: o~$+1{,}17$~mm dla 20~mm, o~$+4{,}07$~mm dla 40~mm i~o~$+2{,}78$~mm
+  \item Na zakresie 1~m (tylko zbiornik pionowy) wszystkie trzy odczyty są nieco za
+    krótkie, o~0,015--0,08~dz, czyli 0,6--3,2~$\mu$s. Daje to odchyłkę do $-2{,}36$~mm,
+    która mieści się w~błędzie metody na tym zakresie (ok. $\pm3$~mm).
+  \item Na zakresach 0,1 i~0,25~m trzy pierwsze punkty w~zbiorniku pionowym są zawyżone
+    o~ok. 0,4--0,5~dz: o~$+1{,}17$~mm dla 20~mm, o~$+4{,}07$~mm dla 40~mm i~o~$+2{,}78$~mm
     dla 60~mm. To kilkakrotnie więcej niż błąd metody.
 \end{itemize}
-Zawyżenie może wynikać z~przesunięcia zera skali, które według instrukcji trzeba sprawdzać
-po każdej zmianie zakresu, albo ze stałego poziomu detekcji przy słabszym echu
-(rozdz.~\ref{sec:detekcja}).
+Zawyżenie może wynikać z~ustawienia poziomu wody według linijki (menisk, paralaksa przy
+odczycie). Każdy defektoskop mierzono w~osobnej serii, więc poziom wody w~seriach mógł się
+nieco różnić.
 
 \subsection{Błąd metody i porównanie z normą}
 
@@ -508,17 +504,17 @@ i~stałych opóźnień (rys.~\ref{fig:dv}). Zgodnie ze wzorem (\ref{eq:dh}) skł
 części: składnika czasowego $\frac{c}{2}\Delta t$ i~składnika temperaturowego
 $\frac{t}{2}\left|\frac{\mathrm{d}c}{\mathrm{d}T}\right|\Delta T$.
 \begin{itemize}
-  \item \textbf{Defektoskop analogowy} -- dominuje składnik czasowy, od 0,30 do 3,0~mm.
+  \item W~defektoskopie analogowym dominuje składnik czasowy, od 0,30 do 3,0~mm.
     Składnik temperaturowy wynosi najwyżej 0,034~mm. Błąd metody objętości to
     $\delta V_m = 1{,}08$--$3{,}31\%$.
-  \item \textbf{Defektoskop cyfrowy} -- składnik czasowy wynosi tylko 0,0075~mm, więc przy
+  \item W~defektoskopie cyfrowym składnik czasowy wynosi tylko 0,0075~mm, więc przy
     dużych wysokościach przeważa składnik temperaturowy (do 0,036~mm). Niepewność
     $\Delta T = 0{,}1\,^\circ$C zmienia prędkość dźwięku o~ok. 0,02\%. Błąd metody
     objętości to $\delta V_m = 0{,}021$--$0{,}094\%$.
 \end{itemize}
 
 Dla zbiorników pomiarowych w~kształcie cylindrów leżących dopuszczalny względny błąd
-wskazań objętości paliwa wynosi $\pm1\%$. Metoda cyfrowa spełnia to
+wskazań objętości paliwa wynosi $\pm1\%$~\cite{klasyfikacja}. Metoda cyfrowa spełnia to
 wymaganie z~ponad dziesięciokrotnym zapasem, a~analogowa nie spełnia go w~żadnym punkcie.
 Rzeczywiste odczyty cyfrowe (tab.~\ref{tab:podsumowanie}) mają jednak błąd objętości kilka
 procent z~powodu stałego przesunięcia, więc spełnienie normy wymagałoby najpierw
@@ -542,14 +538,9 @@ wyznaczenia i~odjęcia tego opóźnienia.
 \section{Wnioski}
 
 \begin{itemize}
-  \item Metoda echa od strony cieczy pozwoliła wyznaczyć poziom wody w~obu zbiornikach.
-    Wysokość liczy się z~czasu przejścia wzorem (\ref{eq:echo}), a~prędkość dźwięku
-    wyznacza się wzorem Marczaka dla zmierzonej temperatury.
-  \item Objętość w~zbiorniku pionowym liczy się wzorem (\ref{eq:vpion}), a~w~poziomym
-    wzorem (\ref{eq:vpoz}). Ten drugi wzór obowiązuje w~całym zakresie wysokości.
   \item Błąd metody defektoskopu cyfrowego wynosi 0,01--0,04~mm, a~błąd objętości najwyżej
     0,094\%. To ponad dziesięć razy mniej niż dopuszcza norma ($\pm1\%$).
-  \item Wyniki cyfrowe są jednak systematycznie zawyżone o~1--3~mm: średnio o~1,24~mm
+  \item Wyniki cyfrowe są jednak systematycznie zawyżone o~0,7--3,4~mm: średnio o~1,24~mm
     w~zbiorniku poziomym i~o~2,32~mm w~pionowym. Przy niskim poziomie daje to błąd
     objętości do 17\%, więc opóźnienie w~torze pomiarowym (m.in. przejście przez dno)
     trzeba wyznaczyć i~odjąć.
@@ -557,9 +548,9 @@ wyznaczenia i~odjęcia tego opóźnienia.
     1,1--3,3\%, więc przekracza normę w~każdym punkcie. Wynika z~dokładności odczytu
     z~ekranu (1/100 zakresu), dlatego należy używać najmniejszego zakresu, na którym widać
     echo.
-  \item Odchyłki analogowe większe od błędu metody (do 4,1~mm) wystąpiły w~zbiorniku
-    pionowym na zakresach 0,1 i~0,25~m. Mogą wynikać z~przesunięcia zera skali po zmianie
-    zakresu.
+  \item Odchyłki analogowe wyraźnie większe od błędu metody (do 4,1~mm) wystąpiły w~zbiorniku
+    pionowym na zakresach 0,1 i~0,25~m. Mogą wynikać z~niedokładnego ustawienia poziomu
+    wody według linijki.
   \item Niepewność temperatury 0,1\,$^\circ$C zmienia prędkość dźwięku o~ok. 0,02\%. Ma to
     znaczenie tylko dla defektoskopu cyfrowego przy dużych wysokościach.
 \end{itemize}
@@ -574,5 +565,25 @@ wyznaczenia i~odjęcia tego opóźnienia.
     metodą Akaikego.
 \end{enumerate}
 Wnioski opracowano wspólnie.
+
+\begin{thebibliography}{9}
+  \bibitem{golanowski} J.~Golanowski, T.~Gudra, \emph{Pomiarowe urządzenia
+    ultradźwiękowe}, rozdz.~9 ,,Urządzenie echolokacyjne do pomiaru poziomu wypełnienia
+    zbiorników'', s.~73--86.
+  \bibitem{instrukcja} \emph{PSUwZTiM -- ćwiczenie~2. Pomiar poziomu cieczy
+    w~zbiornikach}, instrukcja laboratoryjna, Politechnika Wrocławska.
+  \bibitem{marczak} W.~Marczak, \emph{Water as a standard in the measurements of speed of
+    sound in liquids}, J. Acoust. Soc. Am. 102(5), s.~2776--2779, 1997,
+    DOI: 10.1121/1.420332.
+  \bibitem{klasyfikacja} \emph{Klasyfikacja braków i~zasady ich rozliczania}, materiały
+    do ćwiczenia.
+  \bibitem{evident} Evident (Olympus), \emph{Material Sound Velocities},
+    \url{https://ims.evidentscientific.com/en/learn/ndt-tutorials/thickness-gauge/appendices-velocities}
+    [dostęp: 02.12.2026].
+  \bibitem{pruchnicki} P.~Pruchnicki, K.~J.~Opieliński, \emph{A method of precise pulse
+    onset determination using the Akaike Information Criterion for Ultrasound Transmission
+    Tomography}, Vibrations in Physical Systems 32(1), 2021115, 2021,
+    DOI: 10.21008/j.0860-6897.2021.1.15.
+\end{thebibliography}
 
 \end{document}

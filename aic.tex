@@ -1,11 +1,33 @@
 \newpage
 \section{Wyznaczanie początku echa metodą Akaikego}
 
-Algorytm w~pliku \texttt{aic.py} szuka maksimum modułu sygnału w~pobliżu spodziewanego
-czasu echa. W~oknie kończącym się na tym maksimum oblicza AIC z~wariancji próbek po
-obu stronach każdego rozważanego podziału sygnału. Następnie powtarza obliczenia
-w~węższym oknie wokół pierwszego minimum AIC. Próbkę odpowiadającą drugiemu minimum
-przyjmuje jako początek echa.
+Pliki tekstowe z~defektoskopu cyfrowego zawierają 8-bitowe próbki $n = 0$--$255$, które
+przeliczono na napięcie $u = n/255 - 0{,}5$~V. Oś czasu utworzono z~numeru próbki
+i~częstotliwości próbkowania $f_s = 100$~MHz, czyli co 10~ns.
+
+Kryterium informacyjne Akaikego (AIC) dzieli fragment sygnału z~$N$ próbek w~punkcie $k$
+na dwie części: szum przed echem i~echo. Dla każdego $k$ oblicza się~\cite{pruchnicki}
+\begin{equation}
+  \mathrm{AIC}(k) = k\cdot\log\bigl[\mathrm{var}\bigl(S(1,k)\bigr)\bigr]
+    + (N-k-1)\cdot\log\bigl[\mathrm{var}\bigl(S(k+1,N)\bigr)\bigr],
+\end{equation}
+gdzie $S(i,j)$ -- próbki sygnału od $i$-tej do $j$-tej. Za początek echa przyjmuje się $k$,
+dla którego AIC ma minimum.
+
+Algorytm (plik \texttt{aic.py}) szuka echa w~oknie $\pm10~\mu$s wokół czasu obliczonego
+z~$h_\mathrm{ref}$, co pomija impuls nadawany i~echa wielokrotne. AIC liczy od
+początku tego okna do maksimum echa, a~następnie powtarza obliczenie w~oknie
+$\pm4~\mu$s wokół znalezionego minimum.
+Wysokość $h_\mathrm{ref}$ służy tylko do znalezienia echa w~długim zapisie. Sam początek
+echa wyznacza AIC. Przykład dla zbiornika poziomego pokazano na rys.~\ref{fig:aic}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{tabele/wykres_aic_u.png}
+  \caption{Przebieg sygnału dla zbiornika poziomego, $h_\mathrm{ref} = 35$~mm. Linia
+    ciągła -- początek echa z~AIC, linia przerywana -- odczyt ręczny.}
+  \label{fig:aic}
+\end{figure}
 
 \begin{table}[H]
   \centering\small\setlength{\tabcolsep}{4pt}
@@ -15,3 +37,12 @@ przyjmuje jako początek echa.
     różnica wysokości wynosi $\Delta h = c\,\Delta t/2$.}
   \label{tab:aic}
 \end{table}
+
+AIC prawie zawsze wskazuje początek echa wcześniej niż odczyt ręczny, bo wykrywa
+pierwszą zmianę sygnału, a~kursor ustawiano na pierwszym wyraźnym zboczu
+(rys.~\ref{fig:aic}). W~zbiorniku poziomym różnica nie przekracza 0,3~$\mu$s (0,2~mm).
+W~pionowym dla 40, 100 i~160~mm wynosi 1--2,6~$\mu$s, bo kursor ustawiono na późniejszej
+części echa.
+
+Z~czasami z~AIC średnie zawyżenie wysokości w~zbiorniku poziomym spada do ok. 1,1~mm,
+czyli tyle, ile daje przejście fali przez dno (rozdz.~\ref{sec:klasyczny}).

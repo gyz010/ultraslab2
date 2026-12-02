@@ -24,8 +24,11 @@ ROWS = {"pionowy": 10, "poziomy": 11}
 
 
 def find_soffice():
-    for cand in [shutil.which("soffice"), r"C:\Program Files\LibreOffice\program\soffice.exe",
-                 "/Applications/LibreOffice.app/Contents/MacOS/soffice"]:
+    for cand in [
+        shutil.which("soffice"),
+        r"C:\Program Files\LibreOffice\program\soffice.exe",
+        "/Applications/LibreOffice.app/Contents/MacOS/soffice",
+    ]:
         if cand and Path(cand).exists():
             return Path(cand)
     raise SystemExit("Nie znaleziono LibreOffice (soffice)")
@@ -48,22 +51,41 @@ def pv(name, value):
 
 def open_doc(profile):
     pipe = f"eksport_{os.getpid()}"
-    proc = subprocess.Popen([str(find_soffice()), f"-env:UserInstallation={profile.as_uri()}",
-                             "--headless", "--invisible", "--norestore", "--nologo", "--nodefault",
-                             f"--accept=pipe,name={pipe};urp;"])
+    proc = subprocess.Popen(
+        [
+            str(find_soffice()),
+            f"-env:UserInstallation={profile.as_uri()}",
+            "--headless",
+            "--invisible",
+            "--norestore",
+            "--nologo",
+            "--nodefault",
+            f"--accept=pipe,name={pipe};urp;",
+        ]
+    )
     local = uno.getComponentContext()
-    resolver = local.ServiceManager.createInstanceWithContext("com.sun.star.bridge.UnoUrlResolver", local)
+    resolver = local.ServiceManager.createInstanceWithContext(
+        "com.sun.star.bridge.UnoUrlResolver", local
+    )
     for _ in range(240):
         try:
-            ctx = resolver.resolve(f"uno:pipe,name={pipe};urp;StarOffice.ComponentContext")
+            ctx = resolver.resolve(
+                f"uno:pipe,name={pipe};urp;StarOffice.ComponentContext"
+            )
             break
         except NoConnectException:
             time.sleep(0.5)
     else:
         raise SystemExit("LibreOffice nie wystartował")
-    desktop = ctx.ServiceManager.createInstanceWithContext("com.sun.star.frame.Desktop", ctx)
-    doc = desktop.loadComponentFromURL(uno.systemPathToFileUrl(str(ODS)), "_blank", 0,
-                                       (pv("Hidden", True), pv("ReadOnly", True)))
+    desktop = ctx.ServiceManager.createInstanceWithContext(
+        "com.sun.star.frame.Desktop", ctx
+    )
+    doc = desktop.loadComponentFromURL(
+        uno.systemPathToFileUrl(str(ODS)),
+        "_blank",
+        0,
+        (pv("Hidden", True), pv("ReadOnly", True)),
+    )
     doc.calculateAll()
     return proc, ctx, desktop, doc
 
@@ -76,11 +98,15 @@ def check_errors(doc):
         for r in range(end.EndRow + 1):
             for c in range(end.EndColumn + 1):
                 if sh.getCellByPosition(c, r).getError():
-                    raise SystemExit(f"Błąd formuły w arkuszu {sh.Name}, wiersz {r + 1}, kolumna {c + 1}")
+                    raise SystemExit(
+                        f"Błąd formuły w arkuszu {sh.Name}, wiersz {r + 1}, kolumna {c + 1}"
+                    )
 
 
 def export_charts(doc, ctx):
-    gef = ctx.ServiceManager.createInstanceWithContext("com.sun.star.drawing.GraphicExportFilter", ctx)
+    gef = ctx.ServiceManager.createInstanceWithContext(
+        "com.sun.star.drawing.GraphicExportFilter", ctx
+    )
     for sh in doc.Sheets:
         names = set(sh.Charts.ElementNames)
         page = sh.DrawPage
@@ -89,12 +115,25 @@ def export_charts(doc, ctx):
             name = getattr(shape, "PersistName", "")
             if name not in names:
                 continue
-            w, h = (round(v / 2540 * DPI) for v in (shape.Size.Width, shape.Size.Height))
+            w, h = (
+                round(v / 2540 * DPI) for v in (shape.Size.Width, shape.Size.Height)
+            )
             gef.setSourceDocument(shape)
-            data = uno.Any("[]com.sun.star.beans.PropertyValue",
-                           (pv("PixelWidth", w), pv("PixelHeight", h)))
-            uno.invoke(gef, "filter", ((pv("URL", (OUT / f"wykres_{name}.png").as_uri()),
-                                        pv("MediaType", "image/png"), pv("FilterData", data)),))
+            data = uno.Any(
+                "[]com.sun.star.beans.PropertyValue",
+                (pv("PixelWidth", w), pv("PixelHeight", h)),
+            )
+            uno.invoke(
+                gef,
+                "filter",
+                (
+                    (
+                        pv("URL", (OUT / f"wykres_{name}.png").as_uri()),
+                        pv("MediaType", "image/png"),
+                        pv("FilterData", data),
+                    ),
+                ),
+            )
 
 
 def cell(sh, addr):
@@ -102,45 +141,116 @@ def cell(sh, addr):
     return s.replace("-", "$-$", 1) if s.startswith("-") else s
 
 
+def diff(sh, a, b):
+    v = round(sh.getCellRangeByName(a).Value - sh.getCellRangeByName(b).Value, 1) + 0.0
+    s = f"{v:.1f}".replace(".", ",")
+    return s.replace("-", "$-$", 1) if s.startswith("-") else s
+
+
 def rows(sh, cols, n):
-    return [" & ".join(cell(sh, f"{c}{FIRST + i}") for c in cols) + " \\\\" for i in range(n)]
+    def val(c, r):
+        return (
+            cell(sh, f"{c}{r}")
+            if isinstance(c, str)
+            else diff(sh, f"{c[0]}{r}", f"{c[1]}{r}")
+        )
+
+    return [" & ".join(val(c, FIRST + i) for c in cols) + " \\\\" for i in range(n)]
 
 
 def table(spec, header, body):
-    return "\n".join([f"\\begin{{tabular}}{{{spec}}}", "\\toprule", *header, "\\midrule", *body,
-                      "\\bottomrule", "\\end{tabular}"]) + "\n"
+    return (
+        "\n".join(
+            [
+                f"\\begin{{tabular}}{{{spec}}}",
+                "\\toprule",
+                *header,
+                "\\midrule",
+                *body,
+                "\\bottomrule",
+                "\\end{tabular}",
+            ]
+        )
+        + "\n"
+    )
 
 
 def tank_tables(doc, name):
     sh, n = doc.Sheets.getByName(name), ROWS[name]
-    h = table("c cccccc cccc", [
-        "& \\multicolumn{6}{c}{Defektoskop analogowy} & \\multicolumn{4}{c}{Defektoskop cyfrowy} \\\\",
-        "\\cmidrule(lr){2-7}\\cmidrule(lr){8-11}",
-        "$h_\\mathrm{ref}$ & $T$ & $n$ & $z$ & $t$ & $h$ & $h-h_\\mathrm{ref}$ "
-        "& $T$ & $t$ & $h$ & $h-h_\\mathrm{ref}$ \\\\",
-        "{}[mm] & [$^\\circ$C] & [dz] & [m] & [$\\mu$s] & [mm] & [mm] & [$^\\circ$C] & [$\\mu$s] "
-        "& [mm] & [mm] \\\\",
-    ], rows(sh, ["A", "C", "D", "E", "F", "H", "I", "S", "T", "V", "W"], n))
-    v = table("cc cccc cccc", [
-        "& & \\multicolumn{4}{c}{Defektoskop analogowy} & \\multicolumn{4}{c}{Defektoskop cyfrowy} \\\\",
-        "\\cmidrule(lr){3-6}\\cmidrule(lr){7-10}",
-        "$h_\\mathrm{ref}$ & $V_\\mathrm{ref}$ & $\\Delta h_m$ & $V$ & $\\delta V$ & $\\delta V_m$ "
-        "& $\\Delta h_m$ & $V$ & $\\delta V$ & $\\delta V_m$ \\\\",
-        "{}[mm] & [ml] & [mm] & [ml] & [\\%] & [\\%] & [mm] & [ml] & [\\%] & [\\%] \\\\",
-    ], rows(sh, ["A", "B", "M", "O", "P", "R", "AA", "AC", "AD", "AF"], n))
+    h = table(
+        "c ccccccc ccccc",
+        [
+            "& \\multicolumn{7}{c}{Defektoskop analogowy} & \\multicolumn{5}{c}{Defektoskop cyfrowy} \\\\",
+            "\\cmidrule(lr){2-8}\\cmidrule(lr){9-13}",
+            (
+                "$h_\\mathrm{ref}$ & $T$ & $n$ & $z$ & $t$ & $h$ & $h-h_\\mathrm{ref}$ & $\\delta h$ "
+                "& $T$ & $t$ & $h$ & $h-h_\\mathrm{ref}$ & $\\delta h$ \\\\"
+            ),
+            (
+                "{}[mm] & [$^\\circ$C] & [dz] & [m] & [$\\mu$s] & [mm] & [mm] & [\\%] & [$^\\circ$C] "
+                "& [$\\mu$s] & [mm] & [mm] & [\\%] \\\\"
+            ),
+        ],
+        rows(sh, ["A", "C", "D", "E", "F", "H", "I", "J", "S", "T", "V", "W", "X"], n),
+    )
+    v = table(
+        "cc cccccc cccccc",
+        [
+            "& & \\multicolumn{6}{c}{Defektoskop analogowy} & \\multicolumn{6}{c}{Defektoskop cyfrowy} \\\\",
+            "\\cmidrule(lr){3-8}\\cmidrule(lr){9-14}",
+            (
+                "$h_\\mathrm{ref}$ & $V_\\mathrm{ref}$ & $\\Delta h_m$ & $V$ & $V-V_\\mathrm{ref}$ & $\\delta V$ "
+                "& $\\Delta V_m$ & $\\delta V_m$ & $\\Delta h_m$ & $V$ & $V-V_\\mathrm{ref}$ & $\\delta V$ "
+                "& $\\Delta V_m$ & $\\delta V_m$ \\\\"
+            ),
+            (
+                "{}[mm] & [ml] & [mm] & [ml] & [ml] & [\\%] & [ml] & [\\%] & [mm] & [ml] & [ml] & [\\%] "
+                "& [ml] & [\\%] \\\\"
+            ),
+        ],
+        rows(
+            sh,
+            [
+                "A",
+                "B",
+                "M",
+                "O",
+                ("O", "B"),
+                "P",
+                "Q",
+                "R",
+                "AA",
+                "AC",
+                ("AC", "B"),
+                "AD",
+                "AE",
+                "AF",
+            ],
+            n,
+        ),
+    )
     (OUT / f"{name}_h.tex").write_text(h, encoding="utf-8")
     (OUT / f"{name}_V.tex").write_text(v, encoding="utf-8")
 
 
 def summary_table(doc):
     sh = doc.Sheets.getByName("podsumowanie")
-    body = [" & ".join(cell(sh, f"{c}{r}") for c in "ABCDEFG") + " \\\\" for r in range(4, 8)]
-    t = table("ll ccccc", [
-        "Zbiornik & Defektoskop & śr. $h-h_\\mathrm{ref}$ & maks. $|h-h_\\mathrm{ref}|$ "
-        "& śr. $|\\delta V|$ & \\multicolumn{2}{c}{$\\delta V_m$} \\\\",
-        "\\cmidrule(lr){6-7}",
-        " & & [mm] & [mm] & [\\%] & min [\\%] & maks [\\%] \\\\",
-    ], body)
+    body = [
+        " & ".join(cell(sh, f"{c}{r}") for c in "ABCDEFG") + " \\\\"
+        for r in range(4, 8)
+    ]
+    t = table(
+        "ll ccccc",
+        [
+            (
+                "Zbiornik & Defektoskop & śr. $h-h_\\mathrm{ref}$ & maks. $|h-h_\\mathrm{ref}|$ "
+                "& śr. $|\\delta V|$ & \\multicolumn{2}{c}{$\\delta V_m$} \\\\"
+            ),
+            "\\cmidrule(lr){6-7}",
+            " & & [mm] & [mm] & [\\%] & min [\\%] & maks [\\%] \\\\",
+        ],
+        body,
+    )
     (OUT / "podsumowanie.tex").write_text(t, encoding="utf-8")
 
 
